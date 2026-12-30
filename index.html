@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danışmanlık öncesi form denemesi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--c0:#fff;--c1:#10211f;--c2:#4d615e;--c3:#0f5f5a;--c4:#eef5f3;--c5:#86a39e;--c6:#c0211a;--c7:#fdeae6;--c8:#8c1c08;--c9:#c0341a;--c10:#d9b65c;--c11:#fdf6e3;--c12:#0f5f5a;}
+@media(prefers-color-scheme:dark){:root{--c0:#0b1a19;--c1:#eef6f4;--c2:#a9bfbb;--c3:#0d4a46;--c4:#15302d;--c5:#4f7570;--c6:#ff9a8c;--c7:#4a1a12;--c8:#ffd2c8;--c9:#ff9a85;--c10:#8a6d22;--c11:#332a10;--c12:#8fd6cd;}}
+:root{color-scheme:light dark;--bg:var(--c0);--ink:var(--c1);--soft:var(--c2);--band:var(--c3);--box:var(--c4);--line:var(--c5);--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-bottom:120px}body{min-height:100vh;min-height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:clip}
+body,main{display:flex;flex-direction:column}main{flex:1}[hidden]{display:none!important}
+.in{width:100%;max-width:680px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:12px 20px;font-weight:600}
+button:focus,input:focus,select:focus,textarea:focus{outline:4px solid var(--gold);outline-offset:2px}button:focus:not(:focus-visible){outline:none}:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.go{background:var(--gold);border-color:var(--gold);color:#1d1600;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>@supports not (aspect-ratio:1){.opt::before{margin-inline-end:12px}#top>*+*,#nav button+button,.ask p b+*{margin-inline-start:10px}.row>*+*{margin-top:2px}#restart{margin:6px 0}}</style></head><body>
+<style>#demo{background:var(--gold);color:#1d1600;font-size:16px;line-height:1.4;padding-top:10px;padding-bottom:10px;font-weight:600}</style>
+<div id="demo"><div class="in" id="demoText">DENEME: Gerçek bilgi yazmayın. Yazdıklarınız, siz WhatsApp’ta göndermedikçe bu cihazdan çıkmaz.</div></div>
+<main>
+<style>
+#band{background:var(--band);color:#fff;padding-top:14px;padding-bottom:16px}
+#top{display:flex;align-items:center;gap:14px;font-size:17px;margin-bottom:10px}#bar{flex:1;height:10px;border-radius:9px;background:#ffffff38;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+h1{margin:0;font-size:28px;font-size:clamp(26px,6.5vw,36px);line-height:1.25;font-weight:800;text-wrap:balance}#hint{margin:4px 0 0;font-size:18px;color:#dcefeb}
+#body{padding-top:24px;padding-bottom:24px;flex:1;display:grid;gap:12px;align-content:start}
+#body label{font-weight:600;display:grid;gap:8px}
+#body{grid-template-columns:repeat(2,minmax(0,1fr))}#body>*{grid-column:1/-1}#body .half{grid-column:auto;align-content:end}
+#body section{display:grid;gap:10px;align-content:start;padding-bottom:18px;scroll-margin-top:12px}#body h2{margin:0;font-size:21px;line-height:1.35;font-weight:800;text-align:center;text-wrap:balance}#body small{color:var(--soft);font-size:16px}.note{text-align:center}#body .red{color:var(--c6);font-weight:700}#body .warn{display:grid;gap:2px;background:var(--c7);color:var(--c8);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.45;text-align:start;font-weight:400}.star{color:var(--c6)}.warn b{font-weight:800}#body [aria-invalid]{border-color:var(--c9)}.list{display:grid;gap:10px}.list .opt{font-size:19px;padding-top:8px;padding-bottom:8px;min-height:56px}#body textarea.less{min-height:110px}#body input.less{max-width:240px;justify-self:center}
+#body .dmy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.15fr) 56px;gap:8px}#body .dmy select{font-size:18px;font-weight:600;padding:8px 4px;min-height:58px;background:var(--bg);text-align:center;text-align-last:center}#body input.phone{max-width:290px;justify-self:center;text-align:center}#blood-group>:last-child{grid-column:1/-1}.tick::before{border-radius:7px!important}#body .ask{border:2px solid var(--c10);background:var(--c11);border-radius:14px;padding:16px;margin-bottom:18px}.ask p{margin:0;font-size:18px;display:flex;gap:8px}.ask p b{flex:none}#body .say{display:block}.btn{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:14px;padding:12px 20px;font-weight:800;font-size:21px;text-decoration:none}.wa{background:#0b7a43;color:#fff}.tick span:first-of-type{flex:1}#finish{margin-bottom:18px}#edit{margin-top:18px}#body .three{grid-template-columns:repeat(3,minmax(0,1fr))}#resumed{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-top:12px;padding-bottom:12px;font-size:17px;font-weight:600}#restart{min-height:46px;padding:6px 16px;font-size:16px;border-width:1px}#cal-open{min-height:58px;padding:0;display:grid;place-items:center;color:var(--c12)}#cal{display:grid;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.days span{font-size:14px;color:var(--soft);font-weight:600}.days button{min-height:46px;padding:0;border-width:1px;border-radius:10px;font-size:18px}.days button:disabled{opacity:.35}.days [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1600}
+.card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:2px solid var(--line);border-radius:14px;padding:12px}.card .full{grid-column:1/-1}.card.surgery,.card.history{grid-template-columns:104px minmax(0,1fr)}#body .card select{text-align:center;text-align-last:center}.card.family{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}#body .card.family select{padding-inline-start:4px;padding-inline-end:0;font-size:17px}#body .card.surgery select,#body .card.history select{padding-inline-start:8px;padding-inline-end:2px}.card .nr{font-size:22px;font-weight:800;align-self:center}.card .nr:only-of-type:not(:has(+.del)){grid-column:1/-1}.card .del{justify-self:end;min-height:44px;padding:4px 16px;font-size:17px;border-width:1px}
+#body .card label{font-size:17px;gap:4px;align-content:end}#body .card:has(.warn) label{align-content:start}#body .card input,#body .card select,#body .card textarea{min-height:54px;padding:10px 12px;font-size:19px;background:var(--bg)}#body .card textarea{min-height:54px;height:54px}.add{justify-self:center;min-height:52px;padding:8px 20px;font-size:18px}
+#body .mid{text-align:center}#body .mid input,#body .mid textarea{text-align:start}
+#body input,#body textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--box);padding:14px 16px;font-size:22px}#body textarea{min-height:170px;resize:vertical}
+#body input.short{max-width:240px;justify-self:center;text-align:center}
+#body select{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--box);color:inherit;padding:12px 14px;font:inherit;font-size:21px}#body select.place,#body #city-more{max-width:340px;justify-self:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.two .opt{padding-left:12px;padding-right:12px;gap:9px;font-size:19px}.two .opt::before{width:22px;height:22px}
+.opt{display:flex;align-items:center;gap:14px;text-align:start;width:100%;font-size:21px}.opt::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--line)}
+.opt[aria-checked=true]{background:var(--box);border-color:var(--band)}.opt[aria-checked=true]::before{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 4px var(--bg)}
+.row{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:start;width:100%;font-weight:400}.row b{font-size:17px;color:var(--soft);font-weight:600}.row span{overflow-wrap:anywhere;white-space:pre-wrap}.row .no{color:var(--soft)}
+#nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-top:12px;padding-bottom:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}#nav .in{display:flex;gap:12px}#nav button{flex:1}#nav .go{flex:2}#nav .more{padding-left:8px;padding-right:8px;font-size:19px;background:var(--band);border-color:var(--band);color:#fff}
+</style>
+<div id="band" hidden><div class="in"><div id="top"><div id="bar"><i></i></div><span id="count"></span></div><h1 id="q" tabindex="-1"></h1><p id="hint"></p></div></div>
+<div id="body" class="in"></div>
+<div id="nav" hidden><div class="in"><button id="back" type="button">Geri</button><button id="next" type="button" class="go">Devam</button></div></div>
+</main>
+<script>
+var _a, _b, _c, _d;
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function() {
+  while (this.firstChild) this.removeChild(this.firstChild);
+  this.append.apply(this, arguments);
+};
+{
+  let places2 = function(B, id, a) {
+    var _a2;
+    const c = (_a2 = s.a.country) == null ? void 0 : _a2.v, near = CITY[c];
+    const write = () => el("input", { id: "city-more", value: a.more, autocomplete: "off", oninput(e) {
+      a.v = "*";
+      a.more = e.target.value;
+      keep();
+    }, onkeydown(e) {
+      if (e.key === "Enter") go2("city");
+    } });
+    if (id === "city" && !c) {
+      B.append(el("small", { className: "note", textContent: t("landFirst") }));
+      return;
+    }
+    if (id === "city" && !near) {
+      const f = write();
+      f.setAttribute("aria-labelledby", "h-city");
+      B.append(f);
+      return;
+    }
+    const opt = ([v, x]) => el("option", { value: v, textContent: x }), abc = (x, y) => x[1].localeCompare(y[1], L[s.l]), m = el("select", { id: id + "-list", className: "place" }, opt(["", t("pick")]));
+    m.setAttribute("aria-labelledby", "h-" + id);
+    if (id !== "city") m.append(opt(["TR", land("TR")]), ...LANDS.map((x) => [x, land(x)]).sort(abc).map(opt));
+    else if (c === "TR") m.append(el("optgroup", { label: t("often") }, ...near.map((x) => opt([x[0], x[s.l]]))), el("optgroup", { label: t("otherCity") }, ...PROV.map((x) => opt([x, x]))));
+    else m.append(...near.map((x) => [x[0], x[s.l]]).sort(abc).map(opt), opt(["*", t("write")]));
+    m.value = a.v;
+    m.onchange = () => {
+      var _a3;
+      const other = id === "country" && a.v !== m.value;
+      a.v = m.value;
+      if (other) s.a.city = { v: "", more: "" };
+      keep();
+      if (other) {
+        block2("city");
+        (_a3 = $("city-more")) == null ? void 0 : _a3.focus();
+      } else {
+        block2(id);
+        (a.v === "*" && $("city-more") || $(id + "-list")).focus();
+      }
+    };
+    B.append(m);
+    if (a.v === "*") B.append(el("label", { className: "mid" }, t("where"), write()));
+  }, numbered2 = function(f, a, key = "v") {
+    let rows = 0;
+    f.value = tidy(a[key]) || mark(1);
+    rows = f.value.split("\n").length;
+    f.oninput = (e) => {
+      let v = f.value, p = f.selectionStart;
+      const cut = (e.inputType || "").startsWith("delete"), from = v.lastIndexOf("\n", p - 1) + 1;
+      if (cut && /^[0-9۰-۹٠-٩]+\.?$/.test(v.slice(from, p))) {
+        const k = Math.max(0, from - 1);
+        v = v.slice(0, k) + v.slice(p).replace(/^[.] ?/, "");
+        p = k;
+      } else if (!cut && v[p - 1] === "\n") {
+        const b = v.slice(v.lastIndexOf("\n", p - 2) + 1, p - 1);
+        if (!b.replace(NUM, "").trim()) {
+          v = v.slice(0, p - 1) + v.slice(p);
+          p--;
+        }
+      }
+      let L2 = v.split("\n");
+      if (v && !(cut && L2.length === rows) && (L2.length !== rows || !NUM.test(L2[0]))) {
+        let at = 0, np = 0, out = [];
+        L2.forEach((x, k) => {
+          const old = (x.match(NUM) || [""])[0].length, m = mark(k + 1);
+          if (p >= at && p <= at + x.length) np = out.join("\n").length + (k ? 1 : 0) + Math.max(m.length, p - at - old + m.length);
+          out.push(m + x.slice(old));
+          at += x.length + 1;
+        });
+        v = out.join("\n");
+        p = np;
+      }
+      if (f.value !== v) {
+        f.value = v;
+        f.setSelectionRange(p, p);
+      }
+      rows = v.split("\n").length;
+      a[key] = tidy(v);
+      keep();
+    };
+    f.onfocus = () => {
+      if (!f.value) {
+        f.value = mark(1);
+        rows = 1;
+      }
+      if (f.value === mark(1)) setTimeout(() => f.setSelectionRange(f.value.length, f.value.length));
+    };
+  }, cards2 = function(B, id, a) {
+    var _a2;
+    const add = ROWS[id][1], fields = fits(id, a.v);
+    if (!((_a2 = a.rows) == null ? void 0 : _a2.length)) a.rows = [{}];
+    a.rows.forEach((x, n) => {
+      const c = el("div", { className: "card " + id });
+      if (add) c.append(el("b", { className: "nr", textContent: mark(n + 1).trim() }));
+      c.setAttribute("role", "group");
+      if (a.rows.length > 1) {
+        const d = el("button", { type: "button", className: "del", id: id + "-" + n + "-del", textContent: t("remove"), onclick() {
+          a.rows.splice(n, 1);
+          keep();
+          block2(id);
+          $(id + "-0-name").focus({ preventScroll: true });
+        } });
+        c.append(d);
+      }
+      fields.forEach(([k, label, half]) => {
+        var _a3;
+        const i = id + "-" + n + "-" + k, set = (e) => {
+          x[k] = e.target.value;
+          keep();
+        };
+        let f;
+        if (YEAR.includes(k) || k === "month" || k === "kin") {
+          const items = k === "kin" ? KIN.map((y, z) => [z, y[s.l]]) : k === "month" ? [...Array(12)].map((_, z) => [z, monthName(z)]) : [...Array((/* @__PURE__ */ new Date()).getFullYear() - 1909)].map((_, z) => {
+            const y = (/* @__PURE__ */ new Date()).getFullYear() - z;
+            return [y, digit(y)];
+          });
+          f = el("select", { id: i, onchange: set }, el("option", { value: "", textContent: "· · · · ·" }), ...items.map(([v, y]) => el("option", { value: v, textContent: y })));
+        } else {
+          f = el(k === "notes" ? "textarea" : "input", { id: i, autocomplete: "off", oninput: set });
+          if (k === "notes") f.rows = 1;
+          if (k === "years" || k === "day" || k === "quit") f.inputMode = "decimal";
+          else if (k === "dose") f.dir = "auto";
+          if (k !== "notes") f.onkeydown = (e) => {
+            var _a4;
+            if (e.key === "Enter") {
+              const all = [...B.querySelectorAll(".card input,.card select,.card textarea")];
+              (_a4 = all[all.indexOf(f) + 1]) == null ? void 0 : _a4.focus();
+            }
+          };
+        }
+        f.value = (_a3 = x[k]) != null ? _a3 : "";
+        c.append(el("label", { className: half ? "mid" : "mid full" }, F[label][s.l], f));
+      });
+      B.append(c);
+    });
+    if (add) B.append(el("button", { type: "button", className: "add", id: id + "-add", textContent: add[s.l], onclick() {
+      a.rows.push({});
+      keep();
+      block2(id);
+      const f = $(id + "-" + (a.rows.length - 1) + "-name");
+      f.focus({ preventScroll: true });
+      f.closest(".card").scrollIntoView({ block: "center" });
+    } }));
+  }, missing2 = function(q) {
+    const id = q[0], a = s.a[id] || {}, txt = (x) => String(x || "").trim();
+    if (!MUST.includes(id)) return [];
+    if (id === "name") return [["name", a.v], ["surname", a.more]].filter((x) => !txt(x[1])).map((x) => [$(x[0]), t("need")]);
+    if (id === "birth") return realDate(a.v || "") ? [] : [[$("birth"), txt(a.v) ? t(a.v.length < 10 ? "halfDate" : "noDate") : t("need")]];
+    if (id === "city") return txt(a.v === "*" ? a.more : a.v) ? [] : [[$("city-more") || $("city-list") || $("s-city").lastElementChild, t("need")]];
+    if (q[1] === "rows") {
+      if (a.v === 0) return used(a).some((x) => txt(x.name)) ? [] : [[$(id + "-0-name"), t("needName")]];
+    }
+    if (q[1] === "one" || q[1] === "rows") return a.v === 0 || a.v > 0 ? [] : [[$("s-" + id).querySelector("[role=radiogroup]"), t("need")]];
+    return txt(a.v) ? [] : [[$(id) || $(id + "-list"), t("need")]];
+  }, needs2 = function(show) {
+    document.querySelectorAll("#body .need").forEach((x) => x.remove());
+    const all = shown(s.i).flatMap(missing2);
+    all.forEach(([box, text]) => {
+      var _a2;
+      if (show.includes && !show.includes(box.id)) return;
+      (_a2 = $(box.id + "-warn")) == null ? void 0 : _a2.remove();
+      const [what, how] = text.split("|"), m = el("div", { className: "warn need" }, el("b", { textContent: what }), el("span", { textContent: how }));
+      m.dataset.box = box.id;
+      m.setAttribute("role", "alert");
+      box.after(m);
+    });
+    return all;
+  }, go2 = function(id, tapped) {
+    const qs = shown(s.i), q = qs[qs.findIndex((x) => x[0] === id) + 1];
+    if (!q) {
+      if (!tapped) $("next").click();
+      return;
+    }
+    const f = $("s-" + q[0]).querySelector("input:not(.less),textarea:not(.less)");
+    if (f) {
+      if (!f.value || !tapped) f.focus();
+    } else if (!tapped) {
+      document.activeElement.blur();
+      $("s-" + q[0]).scrollIntoView({ block: "center" });
+    }
+  }, calendar2 = function(B, a, f) {
+    const loc = ["tr", "fa-u-ca-gregory", "ar-u-ca-gregory-nu-arab", "en-GB"][s.l], now = /* @__PURE__ */ new Date(), num = new Intl.NumberFormat(loc, { useGrouping: false }), two = (n) => String(n).padStart(2, "0");
+    const typed = () => {
+      const x = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(a.v || "");
+      if (!x) return null;
+      const d = +x[1], m = x[2] - 1, y = +x[3], D = new Date(y, m, d);
+      return D.getMonth() === m && D.getDate() === d ? { d, m, y } : null;
+    };
+    const years = [], months = [...Array(12)].map((_, k) => [k, new Intl.DateTimeFormat(loc, { month: s.l === 3 ? "short" : "long" }).format(new Date(2024, k, 1))]);
+    for (let y = now.getFullYear(); y >= 1910; y--) years.push([y, num.format(y)]);
+    const row = el("div", { className: "dmy" }), box = el("div", { id: "cal" });
+    B.append(row, box);
+    const write = () => {
+      const full = cal.d !== "" && cal.m !== "" && cal.y !== "";
+      if (full) a.v = two(cal.d) + "." + two(cal.m + 1) + "." + cal.y;
+      else if (typed()) a.v = "";
+      f.value = a.v;
+      warn2(f);
+      keep();
+    };
+    const last = () => cal.m === "" ? 31 : new Date(cal.y === "" ? 2024 : cal.y, cal.m + 1, 0).getDate();
+    function paint() {
+      const pick = (key, items) => {
+        const label = t({ d: "day", m: "month", y: "year" }[key]), m = el("select", { id: "cal-" + key, ariaLabel: label, onchange(e) {
+          cal[key] = e.target.value === "" ? "" : +e.target.value;
+          if (cal.d > last()) cal.d = "";
+          write();
+          paint();
+          $("cal-" + key).focus({ preventScroll: true });
+        } }, el("option", { value: "", textContent: label }), ...items.map(([v, x]) => el("option", { value: v, textContent: x })));
+        m.value = cal[key];
+        return m;
+      };
+      const b = el("button", { type: "button", id: "cal-open", ariaLabel: t(cal.open ? "calClose" : "cal"), innerHTML: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/></svg>', onclick() {
+        cal.open = !cal.open;
+        paint();
+        $("cal-open").focus({ preventScroll: true });
+        if (cal.open) box.scrollIntoView({ block: "nearest" });
+      } });
+      b.setAttribute("aria-expanded", cal.open);
+      row.replaceChildren(pick("d", [...Array(last())].map((_, k) => [k + 1, num.format(k + 1)])), pick("m", months), pick("y", years), b);
+      box.hidden = !cal.open;
+      box.replaceChildren();
+      if (!cal.open) return;
+      if (cal.y === "" || cal.m === "") {
+        box.append(el("small", { className: "note", textContent: t("calHint") }));
+        return;
+      }
+      const first = s.l === 1 || s.l === 2 ? 6 : 1, g = el("div", { className: "days" });
+      for (let k = 0; k < 7; k++) g.append(el("span", { textContent: new Intl.DateTimeFormat(loc, { weekday: s.l === 1 || s.l === 2 ? "narrow" : "short" }).format(new Date(2024, 0, 7 + (first + k) % 7)) }));
+      const lead = (new Date(cal.y, cal.m, 1).getDay() - first + 7) % 7;
+      for (let d = 1; d <= last(); d++) {
+        const c = el("button", { type: "button", id: "day-" + d, textContent: num.format(d), disabled: new Date(cal.y, cal.m, d) > now, onclick() {
+          cal.d = d;
+          cal.open = false;
+          write();
+          paint();
+          $("cal-open").focus({ preventScroll: true });
+        } });
+        if (d === 1) c.style.gridColumnStart = lead + 1;
+        c.setAttribute("aria-pressed", cal.d === d);
+        g.append(c);
+      }
+      box.append(el("strong", { className: "note", textContent: months[cal.m][1] + " " + num.format(cal.y) }), g);
+    }
+    const read = () => {
+      const x = typed();
+      if (x) Object.assign(cal, x);
+      else if (!a.v && cal.d !== "" && cal.m !== "" && cal.y !== "") cal.d = cal.m = cal.y = "";
+    };
+    f.addEventListener("input", () => {
+      read();
+      paint();
+    });
+    read();
+    paint();
+  }, block2 = function(id) {
+    const q = Q.find((x) => x[0] === id), B = $("s-" + id);
+    if (B) fill2(B, q);
+  }, fill2 = function(B, q) {
+    var _a2, _b2, _c2;
+    const l = s.l, [id, kind, title, opts, open, note, line] = q, a = (_b2 = (_a2 = s.a)[id]) != null ? _b2 : _a2[id] = { v: ["one", "rows", "use"].includes(kind) ? null : "", more: "" };
+    B.replaceChildren(el("h2", { id: "h-" + id, textContent: title[l] }));
+    if (MUST.includes(id) && kind !== "name") B.firstChild.append(star());
+    if (note && kind !== "one") B.append(el("small", { className: id === "history" ? "note red" : "note", textContent: note[l] }));
+    if (kind === "info") {
+      B.className = "ask";
+      note[l].split("|").forEach((x, k) => B.append(el("p", {}, el("b", { textContent: mark(k + 1).trim() }), el("span", { textContent: x }))));
+      (_c2 = B.querySelector(".note")) == null ? void 0 : _c2.remove();
+      return;
+    }
+    const enter = (e) => {
+      if (e.key === "Enter") go2(id);
+    };
+    if (kind === "name") [["v", "first", "name"], ["more", "last", "surname"]].forEach(([key, label, box]) => B.append(el("label", { className: "mid" }, el("span", { textContent: t(label) }, star()), el("input", { id: box, value: a[key] || "", autocomplete: "off", autocapitalize: "characters", spellcheck: false, oninput(e) {
+      a[key] = e.target.value;
+      keep();
+    }, onkeydown(e) {
+      if (e.key === "Enter") key === "v" ? $("surname").focus() : go2(id);
+    } }))));
+    else if (kind === "place") places2(B, id, a);
+    else if (["one", "rows", "use"].includes(kind)) {
+      const small = id === "blood" || opts.every((o) => o[l].length < 17 && o[l].split(" ").every((w) => w.length < 10)), g = el("div", { role: "radiogroup", id: id + "-group", className: small ? opts.every((o) => o[l].length < 3) ? "two three" : "two" : "list" });
+      g.setAttribute("aria-labelledby", "h-" + id);
+      B.append(g);
+      opts.forEach((o, k) => {
+        const b = el("button", { type: "button", className: "opt", id: id + "-" + k, textContent: o[l], onclick() {
+          a.v = a.v === k ? null : k;
+          keep();
+          block2(id);
+          const m = a.v === k && (kind === "use" ? k > 0 && $(id + "-0-from") : kind === "rows" ? k === 0 && $(id + "-0-name") : !(open == null ? void 0 : open.includes(null)) && $(id + "-more"));
+          if (m) m.focus();
+          else {
+            $(id + "-" + k).focus({ preventScroll: true });
+            if (a.v === k) go2(id, 1);
+          }
+        } });
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", a.v === k);
+        g.append(b);
+      });
+      if (kind === "rows" && a.v === 0 || kind === "use" && a.v > 0) cards2(B, id, a);
+      if (open == null ? void 0 : open.includes(a.v)) B.append(el("label", { className: "mid" }, note ? note[l] : t("more"), el(line ? "input" : "textarea", { id: id + "-more", className: "less", autocomplete: "off", onkeydown: (e) => {
+        if (line && e.key === "Enter") go2(id);
+      }, value: a.more, oninput(e) {
+        a.more = e.target.value;
+        keep();
+      } })));
+      if ((open == null ? void 0 : open.includes(a.v)) && id === "allergy") numbered2($(id + "-more") || B.querySelector("textarea"), a, "more");
+    } else {
+      const f = el(kind === "long" ? "textarea" : "input", { id, value: a.v, oninput(e) {
+        let v = e.target.value;
+        if (kind === "date" && e.inputType !== "deleteContentBackward") {
+          v = v.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").slice(0, 8).replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2}\.\d{2})(\d)/, "$1.$2");
+          e.target.value = v;
+        }
+        a.v = v;
+        keep();
+      } });
+      if (kind === "tel") {
+        f.type = "tel";
+        f.dir = "ltr";
+        f.className = "phone";
+      }
+      if (kind === "num" || kind === "date") {
+        f.inputMode = kind === "num" ? "decimal" : "numeric";
+        f.className = "short";
+        f.dir = "ltr";
+      }
+      f.autocomplete = "off";
+      f.setAttribute("aria-labelledby", "h-" + id);
+      if (kind !== "long") f.onkeydown = enter;
+      if (id === "complaints") numbered2(f, a);
+      B.append(f);
+      if (id === "birth") calendar2(B, a, f);
+    }
+  }, ticked2 = function(id, text, key) {
+    const b = el("button", { type: "button", className: "opt tick", id, onclick() {
+      var _a2;
+      s[key] = s[key] ? "" : today();
+      b.setAttribute("aria-checked", !!s[key]);
+      if (s[key]) (_a2 = $(id + "-need")) == null ? void 0 : _a2.remove();
+      keep();
+    } }, el("span", { textContent: t(text) }), star());
+    b.setAttribute("role", "checkbox");
+    b.setAttribute("aria-checked", !!s[key]);
+    return b;
+  }, untick2 = function(id, key, text) {
+    var _a2;
+    if (s[key]) return false;
+    (_a2 = $(id + "-need")) == null ? void 0 : _a2.remove();
+    const [what, how] = t(text).split("|"), m = el("div", { id: id + "-need", className: "warn need" }, el("b", { textContent: what }), el("span", { textContent: how }));
+    m.setAttribute("role", "alert");
+    $(id).after(m);
+    $(id).focus();
+    m.scrollIntoView({ block: "center" });
+    return true;
+  }, message2 = function() {
+    const l = s.l, out = [t("msgTitle"), "#0 v" + FORM + " " + L[l] + " " + today(), t("consentLine") + ": " + s.c];
+    let count = 0;
+    const line = (id, x, v) => fits(id, v).map(([k, name]) => {
+      var _a2;
+      return [F[name][l].replace(/[?؟]/g, ""), k === "kin" ? (_a2 = KIN[x[k]]) == null ? void 0 : _a2[l] : plain(x[k]).join(" / ")];
+    }).filter((y) => y[1]).map((y) => y.join(": ")).join(" | ");
+    list().forEach((q) => {
+      var _a2;
+      const [id, kind, title, opts, open] = q, a = s.a[id];
+      if (!a || kind === "info") return;
+      let v = [];
+      if (kind === "name") v = [t("first") + ": " + plain(a.v).join(" "), t("last") + ": " + plain(a.more).join(" ")];
+      else if (kind === "place") v = plain(place(id, a));
+      else if (["one", "rows", "use"].includes(kind)) {
+        if (!opts[a.v]) return;
+        v = plain(opts[a.v][l]);
+        if (kind === "use" && a.v) {
+          const x = line(id, ((_a2 = a.rows) == null ? void 0 : _a2[0]) || {}, a.v);
+          if (x) v.push(x);
+        }
+        if (kind === "rows" && a.v === 0) v.push(...used(a).map((x, k) => k + 1 + ". " + line(id, x)));
+        if (open == null ? void 0 : open.includes(a.v)) v.push(...plain(a.more));
+      } else v = plain(a.v);
+      if (!v.length) return;
+      count++;
+      out.push("", "#" + (Q.indexOf(q) + 1) + " " + title[l], ...v);
+    });
+    return [...out, "", "#99 " + count].join("\n");
+  }, copy2 = function(text) {
+    var _a2, _b2;
+    const f = el("textarea", { value: text, readOnly: true });
+    f.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(f);
+    f.select();
+    f.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+    }
+    f.remove();
+    if (!ok) (_b2 = (_a2 = navigator.clipboard) == null ? void 0 : _a2.writeText) == null ? void 0 : _b2.call(_a2, text).catch(() => {
+    });
+  }, sending2 = function(B) {
+    const text = message2(), phone = CLINIC.phone.replace(/\D/g, ""), to = (phone ? "phone=" + phone + "&" : "") + "text=" + encodeURIComponent(text), mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const wa = el("a", { id: "send", className: "btn wa", href: (mobile ? "whatsapp://send?" : "https://web.whatsapp.com/send?") + to, textContent: t("sendWa"), onclick() {
+      copy2(text);
+    } });
+    if (!mobile) {
+      wa.target = "_blank";
+      wa.rel = "noopener";
+    }
+    const note = el("small", { className: "note", id: "copied" });
+    note.setAttribute("role", "status");
+    B.append(
+      el("section", { className: "ask" }, ...t("sendHow").split("|").map((x, k) => el("p", {}, el("b", { textContent: mark(k + 1).trim() }), el("span", { textContent: x })))),
+      wa,
+      el("button", { type: "button", id: "finish", textContent: t("sent"), onclick() {
+        s = { ...EMPTY(), l: s.l, i: P.length + 2 };
+        forget();
+        draw2(1);
+      } }),
+      el("small", { className: "note", textContent: t("copyHow") }),
+      el("button", { type: "button", id: "copy", textContent: t("copy"), onclick() {
+        copy2(text);
+        note.textContent = t("copied");
+      } }),
+      note,
+      el("button", { type: "button", id: "edit", textContent: t("back"), onclick() {
+        s.i = P.length;
+        draw2(1);
+      } })
+    );
+  }, draw2 = function(focus, at) {
+    var _a2;
+    const B = $("body"), l = (_a2 = s.l) != null ? _a2 : 0, n = P.length;
+    B.replaceChildren();
+    document.documentElement.lang = L[l];
+    document.body.dir = l === 1 || l === 2 ? "rtl" : "ltr";
+    $("demoText").textContent = U.demo[l];
+    $("nav").hidden = s.l === null || s.i > n;
+    $("band").hidden = s.l === null;
+    $("back").textContent = U.back[l];
+    $("next").textContent = U[s.i === n ? "end" : "next"][l];
+    document.querySelector("#bar i").style.width = Math.min(100, (s.i + 1) / n * 100) + "%";
+    $("count").textContent = s.i >= 0 && s.i < n ? s.i + 1 + " / " + n : "";
+    if (s.l === null) ["Türkçe", "فارسی", "العربية", "English"].forEach((x, k) => B.append(el("button", { type: "button", id: "lang-" + L[k], textContent: x, onclick() {
+      s.l = k;
+      s.i = s.c ? 0 : -1;
+      draw2(1);
+    } })));
+    else if (s.i < 0) {
+      $("q").textContent = t("consentTitle");
+      $("hint").textContent = t("consentHint");
+      B.append(el("section", { id: "s-consent", className: "ask" }, ...t("consentText").replace("{who}", () => CLINIC.who || t("who")).split("|").map((x) => {
+        const k = x.search(/[?؟:]/) + 1;
+        return el("p", { className: "say" }, el("b", { textContent: x.slice(0, k) }), el("span", { textContent: x.slice(k) }));
+      })), el("section", {}, ticked2("consent", "consentTick", "c")));
+    } else if (s.i < n) {
+      $("q").textContent = P[s.i][1][l];
+      $("hint").textContent = P[s.i][0].some((x) => MUST.includes(x)) ? t("must") : t("skip");
+      const qs = shown(s.i);
+      qs.forEach((q) => {
+        const c = el("section", { id: "s-" + q[0], className: HALF.includes(q[0]) ? "half" : "" });
+        B.append(c);
+        fill2(c, q);
+      });
+      if (qs.some((q) => q[1] === "long" || q[1] === "rows" || q[1] === "use" || q[4])) B.append(el("small", { className: "mic", textContent: t("mic") }));
+    } else if (s.i === n) {
+      $("q").textContent = t("check");
+      $("hint").textContent = t("fix");
+      P.forEach((_, i) => shown(i).filter((q) => q[1] !== "info").forEach((q) => {
+        const x = answer(q);
+        B.append(el("button", { type: "button", className: "row", id: "row-" + q[0], onclick() {
+          s.i = i;
+          s.edit = true;
+          draw2(1, q[0]);
+        } }, el("b", { textContent: q[2][l] }), el("span", { className: x ? "" : "no", textContent: x || t("empty") })));
+      }));
+      const c = el("section", { id: "s-sure" }), b = ticked2("sure", "sure", "ok");
+      c.append(b, el("small", { className: "note", textContent: t("filled") + ": ⁦" + today() + "⁩" }));
+      B.append(c);
+    } else if (s.i === n + 1) {
+      $("q").textContent = t("sendTitle");
+      $("hint").textContent = t("sendHint");
+      sending2(B);
+    } else {
+      $("q").textContent = t("done");
+      $("hint").textContent = t("doneHint");
+      B.append(el("button", { type: "button", className: "go", id: "again", textContent: t("again"), onclick() {
+        s = EMPTY();
+        cal = { open: false, d: "", m: "", y: "" };
+        draw2(1);
+      } }));
+    }
+    seen = s.edit;
+    if (focus) {
+      keep();
+      scrollTo(0, 0);
+      const c = at ? $("s-" + at) : B.querySelector("section"), f = c == null ? void 0 : c.querySelector("input:not(.less),textarea:not(.less)");
+      (f || $("q")).focus({ preventScroll: true });
+      if (at) c.scrollIntoView({ block: "center" });
+    }
+    look2();
+  }, look2 = function() {
+    const nav = $("nav"), b = $("next");
+    if (nav.hidden || s.l === null) return;
+    if (!seen) {
+      const all = $("body").querySelectorAll(":scope>section,:scope>.row"), end = all[all.length - 1];
+      if (!end || end.getBoundingClientRect().bottom - (end.tagName === "SECTION" ? 18 : 0) <= nav.getBoundingClientRect().top + 6) seen = true;
+    }
+    b.classList.toggle("more", !seen);
+    b.textContent = seen ? U[s.i === P.length ? "end" : "next"][s.l] : t("below");
+  }, warn2 = function(f, text) {
+    let m = $(f.id + "-warn");
+    stopped = false;
+    if (!text) {
+      m == null ? void 0 : m.remove();
+      f.removeAttribute("aria-invalid");
+      f.removeAttribute("aria-describedby");
+      return;
+    }
+    if (!m) {
+      m = el("div", { id: f.id + "-warn", className: "warn" });
+      m.setAttribute("role", "alert");
+      f.after(m);
+    }
+    const [what, how] = text.split("|");
+    m.replaceChildren(el("b", { textContent: what }), el("span", { textContent: how }));
+    f.setAttribute("aria-invalid", "true");
+    f.setAttribute("aria-describedby", m.id);
+  }, sentences2 = function(v, every) {
+    const up = (x) => {
+      const y = x.toLocaleUpperCase(L[s.l]);
+      return y.length === x.length ? y : x;
+    };
+    if (every) return v.replace(/(^|[\s-])(\p{Ll})/gu, (m, a, b) => a + up(b));
+    v = v.replace(/(^|\n)(\s*(?:\d+[.)]\s*)?["“(]?)(\p{Ll})/gu, (m, a, b, c) => a + b + up(c)).replace(/(\S*)([.!?…]+["”)]?\s+)(\p{Ll})/gu, (m, w, b, c) => b[0] === "." && (SHORT.test(w) || /\d$/.test(w)) ? m : w + b + up(c));
+    return s.l === 3 ? v.replace(/(^|[\s(])i(?=[\s,.!?'’])/g, "$1I") : v;
+  }, resumed2 = function() {
+    const b = el("button", { type: "button", id: "restart", textContent: t("restart") }), bar = el("div", { id: "resumed", className: "in" }, el("span", { textContent: t("resumed") }), b);
+    bar.setAttribute("role", "status");
+    let asked = false;
+    b.onclick = () => {
+      if (!asked) {
+        asked = true;
+        b.textContent = t("sureRestart");
+        return;
+      }
+      bar.remove();
+      s = EMPTY();
+      cal = { open: false, d: "", m: "", y: "" };
+      forget();
+      draw2(1);
+    };
+    $("band").after(bar);
+    for (const id of ["next", "back"]) $(id).addEventListener("click", () => bar.remove(), { once: true });
+  };
+  var places = places2, numbered = numbered2, cards = cards2, missing = missing2, needs = needs2, go = go2, calendar = calendar2, block = block2, fill = fill2, ticked = ticked2, untick = untick2, message = message2, copy = copy2, sending = sending2, draw = draw2, look = look2, warn = warn2, sentences = sentences2, resumed = resumed2;
+  const CLINIC = { who: "", phone: "" };
+  const L = ["tr", "fa", "ar", "en"], $ = (i) => document.getElementById(i);
+  const U = {
+    demo: ["DENEME: Gerçek bilgi yazmayın. Yazdıklarınız, siz WhatsApp’ta göndermedikçe bu cihazdan çıkmaz.", "آزمایشی: اطلاعات واقعی ننویسید. تا خودتان در واتساپ نفرستید، نوشته‌ها از این دستگاه بیرون نمی‌رود.", "تجريبي: لا تكتب معلومات حقيقية. ما تكتبه لا يخرج من هذا الجهاز ما لم ترسله بنفسك عبر واتساب.", "TRIAL: Do not enter real information. What you write does not leave this device unless you send it yourself in WhatsApp."],
+    back: ["Geri", "قبلی", "السابق", "Back"],
+    next: ["Devam", "بعدی", "التالي", "Next"],
+    end: ["Bitir", "پایان", "إنهاء", "Finish"],
+    skip: ["Bilmediğinizi boş bırakabilirsiniz.", "هر چه را نمی‌دانید خالی بگذارید.", "اترك ما لا تعرفه فارغا.", "Leave blank anything you do not know."],
+    mic: ["Yazmak zorsa klavyedeki mikrofona basıp konuşabilirsiniz.", "اگر نوشتن سخت است، میکروفون روی صفحه‌کلید را بزنید و بگویید.", "إذا كانت الكتابة صعبة، اضغط على الميكروفون في لوحة المفاتيح وتكلم.", "If typing is hard, press the microphone on your keyboard and speak."],
+    check: ["Yanıtlarınızı kontrol edin", "جواب‌هایتان را بررسی کنید", "راجع إجاباتك", "Check your answers"],
+    fix: ["Düzeltmek için yanıta dokunun.", "برای اصلاح، روی جواب بزنید.", "للتعديل، اضغط على الإجابة.", "Tap an answer to change it."],
+    empty: ["Boş bırakıldı", "خالی گذاشته شد", "تُرك فارغا", "Left empty"],
+    done: ["Teşekkür ederiz", "سپاسگزاریم", "شكرا لك", "Thank you"],
+    doneHint: ["Yanıtlarınız bu telefondan silindi.", "جواب‌های شما از این گوشی پاک شد.", "حُذفت إجاباتك من هذا الهاتف.", "Your answers have been removed from this phone."],
+    sendTitle: ["Son adım: gönderin", "مرحلهٔ آخر: ارسال", "الخطوة الأخيرة: الإرسال", "Last step: send it"],
+    sendHint: ["Henüz gönderilmedi.", "هنوز فرستاده نشده است.", "لم يُرسل بعد.", "Not sent yet."],
+    sendHow: ["Yeşil düğmeye basın. WhatsApp açılır ve yanıtlarınız yazılı gelir.|WhatsApp’ta gönder işaretine basın.|Buraya dönüp «Gönderdim, bitir» düğmesine basın.", "دکمهٔ سبز را بزنید. واتساپ باز می‌شود و جواب‌هایتان در آن نوشته شده است.|در واتساپ علامت ارسال را بزنید.|به اینجا برگردید و «فرستادم، پایان» را بزنید.", "اضغط على الزر الأخضر. يُفتح واتساب وفيه إجاباتك مكتوبة.|اضغط على علامة الإرسال في واتساب.|ارجع إلى هنا واضغط على «أرسلتها، إنهاء».", "Press the green button. WhatsApp opens with your answers already written.|Press the send sign in WhatsApp.|Come back here and press “I sent it, finish”."],
+    sendWa: ["WhatsApp ile gönder", "ارسال با واتساپ", "إرسال عبر واتساب", "Send with WhatsApp"],
+    copyHow: ["WhatsApp açılmazsa ya da mesaj boş gelirse:", "اگر واتساپ باز نشد یا پیام خالی بود:", "إذا لم يُفتح واتساب أو كانت الرسالة فارغة:", "If WhatsApp does not open, or the message is empty:"],
+    copy: ["Yanıtları kopyala", "کپی کردن جواب‌ها", "نسخ الإجابات", "Copy the answers"],
+    copied: ["✓ Kopyalandı. WhatsApp’ta mesaj kutusuna basılı tutup «Yapıştır» deyin.", "✓ کپی شد. در واتساپ، انگشت را روی کادر پیام نگه دارید و «چسباندن» را بزنید.", "✓ تم النسخ. في واتساب، اضغط مطولا على مربع الرسالة ثم اختر «لصق».", "✓ Copied. In WhatsApp, press and hold the message box, then choose “Paste”."],
+    sent: ["Gönderdim, bitir", "فرستادم، پایان", "أرسلتها، إنهاء", "I sent it, finish"],
+    msgTitle: ["Danışmanlık öncesi form", "فرم پیش از مشاوره", "استمارة ما قبل الاستشارة", "Pre-consultation form"],
+    consentTitle: ["Bilgileriniz ve onayınız", "اطلاعات شما و رضایت شما", "معلوماتك وموافقتك", "Your information and your consent"],
+    consentHint: ["Başlamadan önce lütfen okuyun.", "لطفاً پیش از شروع بخوانید.", "يرجى القراءة قبل البدء.", "Please read this before you start."],
+    consentText: ["Bilgilerinizi isteyen: {who}|Ne soruluyor? Kimlik ve iletişim bilgileriniz, şikâyetleriniz, hastalıklarınız, ilaçlarınız ve günlük alışkanlıklarınız.|Neden? Görüşmenizi hazırlamak ve sizi takip etmek için.|Kim görür? Yalnız danışmanınız ve yardımcısı.|Nasıl gönderilir? Yanıtları siz WhatsApp ile gönderirsiniz. WhatsApp’ın sunucuları yurt dışındadır.|Haklarınız: Bilgilerinizi görmeyi, düzeltilmesini veya silinmesini istediğiniz zaman isteyebilirsiniz. Onayınızı da geri alabilirsiniz.", "درخواست‌کنندهٔ اطلاعات: {who}|چه پرسیده می‌شود؟ مشخصات و راه تماس، شکایت‌ها، بیماری‌ها، داروها و عادت‌های روزانهٔ شما.|برای چه؟ برای آماده کردن مشاوره و پیگیری شما.|چه کسی می‌بیند؟ فقط مشاور شما و دستیارش.|چگونه فرستاده می‌شود؟ خود شما جواب‌ها را با واتساپ می‌فرستید. سرورهای واتساپ در خارج از کشور است.|حق شما: هر وقت بخواهید می‌توانید اطلاعاتتان را ببینید یا بخواهید اصلاح یا پاک شود. رضایتتان را هم می‌توانید پس بگیرید.", "الجهة التي تطلب المعلومات: {who}|ما الذي نسأل عنه؟ بياناتك ووسيلة الاتصال بك وشكاواك وأمراضك وأدويتك وعاداتك اليومية.|لماذا؟ للتحضير لاستشارتك ومتابعتك.|من يطلع عليها؟ مستشارك ومساعده فقط.|كيف تُرسل؟ أنت ترسل الإجابات بنفسك عبر واتساب. خوادم واتساب موجودة خارج البلاد.|حقوقك: يمكنك في أي وقت طلب الاطلاع على معلوماتك أو تصحيحها أو حذفها، ويمكنك سحب موافقتك.", "Who is asking: {who}|What is asked? Your identity and contact details, complaints, illnesses, medicines and daily habits.|Why? To prepare your consultation and to follow up with you.|Who sees it? Only your consultant and their assistant.|How is it sent? You send the answers yourself with WhatsApp. WhatsApp’s servers are in other countries.|Your rights: at any time you can ask to see, correct or delete your information. You can also withdraw your consent."],
+    consentTick: ["Okudum. Sağlık bilgilerimin bu amaçla kullanılmasına ve WhatsApp ile gönderilmesine açık rıza veriyorum.", "خواندم. با استفاده از اطلاعات سلامت من برای این منظور و ارسال آن با واتساپ، صریحاً موافقم.", "قرأت ما سبق، وأوافق صراحة على استخدام معلوماتي الصحية لهذا الغرض وإرسالها عبر واتساب.", "I have read this. I give my explicit consent to the use of my health information for this purpose and to sending it with WhatsApp."],
+    needConsent: ["Onay işareti konmadı.|Kabul ediyorsanız kutuya dokunun. Kabul etmezseniz form doldurulamaz.", "رضایت زده نشده است.|اگر موافقید کادر را بزنید. بدون رضایت نمی‌توان فرم را پر کرد.", "لم تُسجل الموافقة.|إذا كنت موافقا فاضغط على المربع. لا يمكن تعبئة الاستمارة دون موافقة.", "No consent yet.|If you agree, tap the box. The form cannot be filled in without consent."],
+    consentLine: ["Açık rıza verildi", "رضایت صریح داده شد", "أُعطيت الموافقة الصريحة", "Explicit consent given"],
+    who: ["(ad, soyad ve iletişim bilgisi buraya yazılacak)", "(نام و راه تماس اینجا نوشته می‌شود)", "(يُكتب هنا الاسم ووسيلة الاتصال)", "(name and contact details go here)"],
+    again: ["Baştan başla", "شروع دوباره", "البدء من جديد", "Start again"],
+    often: ["Sık seçilenler", "پرکاربرد", "الأكثر اختيارا", "Most used"],
+    otherCity: ["Diğer iller", "استان‌های دیگر", "محافظات أخرى", "Other provinces"],
+    pick: ["Listeden seçin", "از فهرست انتخاب کنید", "اختر من القائمة", "Choose from the list"],
+    landFirst: ["Önce ülkeyi seçin.", "اول کشور را انتخاب کنید.", "اختر البلد أولا.", "Choose the country first."],
+    write: ["Başka yer (yazın)", "جای دیگر (بنویسید)", "مكان آخر (اكتب)", "Another place (type it)"],
+    where: ["Yaşadığınız yerin adı", "نام محل زندگی شما", "اسم مكان إقامتك", "Name of the place where you live"],
+    // What went wrong | how to put it right
+    resumed: ["Kaldığınız yerden devam ediyorsunuz.", "از همان جایی که مانده بودید ادامه می‌دهید.", "تتابع من حيث توقفت.", "You are continuing where you left off."],
+    restart: ["Baştan başla", "شروع از اول", "البدء من جديد", "Start over"],
+    sureRestart: ["Yazdıklarınız silinsin mi? Evet, sil", "نوشته‌ها پاک شود؟ بله، پاک کن", "هل تُحذف إجاباتك؟ نعم، احذف", "Delete what you wrote? Yes, delete"],
+    below: ["↓ Devamı aşağıda", "↓ ادامه در پایین", "↓ التتمة في الأسفل", "↓ More below"],
+    must: ["* işaretli sorular zorunludur.", "سؤال‌های ستاره‌دار * اجباری است.", "الأسئلة ذات العلامة * إلزامية.", "Questions marked * are required."],
+    need: ["Burası boş kaldı.|Devam etmek için bu soruyu yanıtlayın.", "اینجا خالی مانده است.|برای ادامه باید به این سؤال جواب بدهید.", "تُرك هذا فارغا.|للمتابعة يجب الإجابة عن هذا السؤال.", "This was left empty.|Please answer this question to continue."],
+    needName: ["Adı yazılmadı.|En az birinin adını yazın ya da «Hayır / Yok» seçin.", "نامی نوشته نشده است.|نام دست‌کم یک مورد را بنویسید یا «خیر / ندارم» را بزنید.", "لم يُكتب أي اسم.|اكتب اسما واحدا على الأقل أو اختر «لا».", "No name was written.|Write at least one name, or choose “No”."],
+    remove: ["Sil", "حذف", "حذف", "Remove"],
+    letters: ["Yazılmadı: klavyeniz Farsça veya Arapça.|Klavyenin dilini Türkçe yapıp yeniden yazın. Telefonda bunun için klavyedeki dünya işaretine basın.", "نوشته نشد: صفحه‌کلید شما ترکی یا انگلیسی است.|زبان صفحه‌کلید را فارسی کنید و دوباره بنویسید. در گوشی، علامت کرهٔ زمین روی صفحه‌کلید را بزنید.", "لم يُكتب: لوحة المفاتيح لديك بالتركية أو الإنجليزية.|غيّر لغة لوحة المفاتيح إلى العربية واكتب من جديد. في الهاتف، اضغط على رمز الكرة الأرضية في لوحة المفاتيح.", "Not written: your keyboard is in Persian or Arabic.|Switch the keyboard to English and type again. On a phone, press the globe sign on the keyboard."],
+    other: ["Yazılmadı: klavyeniz başka bir dilde.|Klavyenin dilini Türkçe yapıp yeniden yazın.", "نوشته نشد: صفحه‌کلید شما به زبان دیگری است.|زبان صفحه‌کلید را فارسی کنید و دوباره بنویسید.", "لم يُكتب: لوحة المفاتيح لديك بلغة أخرى.|غيّر لغة لوحة المفاتيح إلى العربية واكتب من جديد.", "Not written: your keyboard is in another language.|Switch the keyboard to English and type again."],
+    digits: ["Yazılmadı: buraya harf yazılmaz.|Yalnız rakam yazın. Örnek: ", "نوشته نشد: اینجا حرف نوشته نمی‌شود.|فقط عدد بنویسید. مثال: ", "لم يُكتب: لا تُكتب الحروف هنا.|اكتب الأرقام فقط. مثال: ", "Not written: letters cannot go here.|Write numbers only. Example: "],
+    noDate: ["Böyle bir tarih yok.|Günü, ayı ve yılı kontrol edin. Örnek: 05.03.1955", "چنین تاریخی وجود ندارد.|روز، ماه و سال را بررسی کنید. مثال: 05.03.1955", "لا يوجد تاريخ كهذا.|تحقق من اليوم والشهر والسنة. مثال: 05.03.1955", "There is no such date.|Check the day, month and year. Example: 05.03.1955"],
+    halfPhone: ["Numara eksik görünüyor.|Ülke koduyla tam yazın. Örnek: +90 555 123 45 67", "شماره ناقص به نظر می‌رسد.|با کد کشور کامل بنویسید. مثال: ⁦+90 555 123 45 67⁩", "يبدو أن الرقم غير مكتمل.|اكتبه كاملا مع رمز البلد. مثال: ⁦+90 555 123 45 67⁩", "The number looks incomplete.|Write it in full with the country code. Example: +90 555 123 45 67"],
+    sure: ["Yazdığım bilgileri kontrol ettim", "اطلاعات نوشته‌شده را بررسی کردم", "راجعت المعلومات المكتوبة", "I have checked the information I wrote"],
+    filled: ["Formun doldurulduğu tarih", "تاریخ پر کردن فرم", "تاريخ تعبئة الاستمارة", "Date the form was filled in"],
+    needSure: ["Onay işareti konmadı.|Bilgileri kontrol ettiyseniz kutuya dokunun.", "تأیید زده نشده است.|اگر اطلاعات را بررسی کردید، کادر را بزنید.", "لم يتم التأكيد.|إذا راجعت المعلومات فاضغط على المربع.", "Not confirmed yet.|If you have checked the information, tap the box."],
+    halfDate: ["Tarih eksik kaldı.|Gün, ay ve yılı tam yazın. Örnek: 05.03.1955", "تاریخ کامل نیست.|روز، ماه و سال را کامل بنویسید. مثال: 05.03.1955", "التاريخ غير مكتمل.|اكتب اليوم والشهر والسنة كاملة. مثال: 05.03.1955", "The date is not complete.|Write the full day, month and year. Example: 05.03.1955"],
+    cal: ["Takvimden seç", "انتخاب از تقویم", "اختر من التقويم", "Choose from calendar"],
+    calClose: ["Takvimi kapat", "بستن تقویم", "إغلاق التقويم", "Close calendar"],
+    day: ["Gün", "روز", "اليوم", "Day"],
+    month: ["Ay", "ماه", "الشهر", "Month"],
+    year: ["Yıl", "سال", "السنة", "Year"],
+    calHint: ["Önce yukarıdan ayı ve yılı seçin.", "اول ماه و سال را از بالا انتخاب کنید.", "اختر الشهر والسنة من الأعلى أولا.", "First choose the month and year above."],
+    first: ["Ad", "نام", "الاسم", "First name"],
+    last: ["Soyad", "نام خانوادگی", "اسم العائلة", "Last name"],
+    more: ["Lütfen açıklayın", "لطفاً توضیح دهید", "يرجى التوضيح", "Please explain"]
+  };
+  const O = (s2) => s2.split("/").map((x) => x.split("|"));
+  const YN = O("Evet|بله|نعم|Yes/Hayır|خیر|لا|No"), HAVE = O("Var|دارم|يوجد|Yes/Yok|ندارم|لا يوجد|No"), USE = O("Kullanmıyorum|مصرف نمی‌کنم|لا أستخدم|I do not/Kullanıyorum|مصرف می‌کنم|أستخدم|Yes, I do/Bıraktım|ترک کرده‌ام|توقفت|I stopped");
+  const Q = [
+    ["sex", "one", ["Cinsiyetiniz nedir?", "جنسیت شما چیست؟", "ما جنسك؟", "What is your sex?"], O("Kadın|زن|أنثى|Female/Erkek|مرد|ذكر|Male")],
+    ["name", "name", ["Adınız ve soyadınız nedir?", "نام و نام خانوادگی شما چیست؟", "ما اسمك واسم عائلتك؟", "What is your first and last name?"]],
+    ["birth", "date", ["Doğum tarihiniz nedir?", "تاریخ تولد شما چیست؟", "ما تاريخ ميلادك؟", "What is your date of birth?"], , , ["Gün, ay, yıl. Örnek: 05.03.1955", "روز، ماه، سال میلادی. مثال: 05.03.1955", "اليوم والشهر والسنة. مثال: 05.03.1955", "Day, month, year. Example: 05.03.1955"]],
+    ["phone", "tel", ["Telefon numaranız nedir?", "شمارهٔ تلفن شما چیست؟", "ما رقم هاتفك؟", "What is your phone number?"], , , ["Ülke koduyla yazın. Örnek: +90 555 123 45 67", "با کد کشور بنویسید. مثال: ⁦+90 555 123 45 67⁩", "اكتبه مع رمز البلد. مثال: ⁦+90 555 123 45 67⁩", "Write it with the country code. Example: +90 555 123 45 67"]],
+    ["height", "num", ["Boyunuz kaç santimetre? (cm)", "قد شما چند سانتی‌متر است؟ (cm)", "كم طولك بالسنتيمتر؟ (cm)", "How tall are you, in centimetres? (cm)"]],
+    ["weight", "num", ["Kilonuz kaç kilogram? (kg)", "وزن شما چند کیلوگرم است؟ (kg)", "كم وزنك بالكيلوغرام؟ (kg)", "How much do you weigh, in kilograms? (kg)"]],
+    ["blood", "one", ["Kan grubunuz nedir?", "گروه خونی شما چیست؟", "ما فصيلة دمك؟", "What is your blood group?"], O("A+|⁦A+⁩|⁦A+⁩|A+/A-|⁦A-⁩|⁦A-⁩|A-/B+|⁦B+⁩|⁦B+⁩|B+/B-|⁦B-⁩|⁦B-⁩|B-/AB+|⁦AB+⁩|⁦AB+⁩|AB+/AB-|⁦AB-⁩|⁦AB-⁩|AB-/0+|⁦0+⁩|⁦0+⁩|0+/0-|⁦0-⁩|⁦0-⁩|0-/Bilmiyorum|نمی‌دانم|لا أعرف|I do not know")],
+    ["marital", "one", ["Medeni durumunuz nedir?", "وضعیت تأهل شما چیست؟", "ما حالتك الاجتماعية؟", "What is your marital status?"], O("Bekâr|مجرد|أعزب أو عزباء|Single/Evli|متأهل|متزوج أو متزوجة|Married/Ayrı yaşıyor|جدا زندگی می‌کنم|منفصل أو منفصلة|Separated/Boşanmış|طلاق‌گرفته|مطلق أو مطلقة|Divorced/Dul|بیوه|أرمل أو أرملة|Widowed")],
+    ["job", "text", ["Ne iş yapıyorsunuz?", "شغل شما چیست؟", "ما مهنتك؟", "What is your occupation?"]],
+    ["shift", "one", ["Gece vardiyasında çalışıyor musunuz?", "آیا شیفت شب کار می‌کنید؟", "هل تعمل في نوبات ليلية؟", "Do you work night shifts?"], YN, [0], ["Vardiya saatleri ve açıklama", "ساعت و توضیح شیفت شب", "ساعات النوبة الليلية وتفاصيلها", "Shift hours and notes"]],
+    ["country", "place", ["Hangi ülkede yaşıyorsunuz?", "در کدام کشور زندگی می‌کنید؟", "في أي بلد تعيش؟", "Which country do you live in?"]],
+    ["city", "place", ["Hangi şehirde yaşıyorsunuz?", "در کدام شهر زندگی می‌کنید؟", "في أي مدينة تعيش؟", "Which city do you live in?"]],
+    ["origin", "place", ["Memleketiniz hangi ülke?", "وطن شما کدام کشور است؟", "ما بلدك الأصلي؟", "Which country are you originally from?"]],
+    ["complaints", "long", ["Şikâyetleriniz nelerdir?", "شکایت‌های شما چیست؟", "ما شكاواك؟", "What are your complaints?"], , , ["En önemlisini önce yazın.", "مهم‌ترین را اول بنویسید.", "اكتب الأهم أولا.", "Write the most important one first."]],
+    ["history", "rows", ["Geçmiş hastalıklarınız ve önemli sağlık öykünüz", "بیماری‌های گذشته و سوابق مهم سلامت شما", "أمراضك السابقة وتاريخك الصحي المهم", "Your past illnesses and important medical history"], HAVE, , ["Ameliyatları sonra soracağız.", "جراحی‌ها را بعداً می‌پرسیم.", "سنسأل عن العمليات لاحقا.", "We will ask about operations later."]],
+    ["surgery", "rows", ["Ameliyat oldunuz mu?", "آیا جراحی شده‌اید؟", "هل أجريت عمليات جراحية؟", "Have you had any operations?"], YN],
+    ["family", "rows", ["Ailenizde bilinen hastalıklar", "بیماری‌های شناخته‌شده در خانوادهٔ شما", "الأمراض المعروفة في عائلتك", "Known illnesses in your family"], HAVE, , ["Genetik hastalıklar", "بیماری‌های ژنتیکی", "الأمراض الوراثية", "Genetic illnesses"]],
+    ["meds", "rows", ["Şu anda ilaç kullanıyor musunuz?", "آیا اکنون دارویی مصرف می‌کنید؟", "هل تتناول أدوية حاليا؟", "Are you taking any medicines now?"], YN],
+    ["supp", "rows", ["Takviye (vitamin, bitkisel ürün) kullanıyor musunuz?", "آیا مکمل (ویتامین یا محصول گیاهی) مصرف می‌کنید؟", "هل تستخدم مكملات (فيتامينات أو منتجات عشبية)؟", "Do you take supplements (vitamins or herbal products)?"], YN],
+    ["allergy", "one", ["Alerjiniz var mı?", "آیا حساسیت یا آلرژی دارید؟", "هل لديك حساسية؟", "Do you have any allergies?"], YN, [0], ["Neye karşı ve nasıl bir tepki oluyor?", "به چه چیزی و چه واکنشی دارید؟", "مم تتحسس وما الأعراض؟", "To what, and what reaction do you get?"]],
+    ["cosmetic", "one", ["Estetik ameliyat oldunuz mu?", "آیا عمل زیبایی انجام داده‌اید؟", "هل أجريت عملية تجميل؟", "Have you had cosmetic surgery?"], YN, [0], ["Hangi ameliyat ve hangi yıl?", "کدام عمل و در چه سالی؟", "أي عملية وفي أي سنة؟", "Which operation, and in which year?"]],
+    ["gastric", "one", ["Mide küçültme ameliyatı oldunuz mu?", "آیا عمل کوچک کردن معده انجام داده‌اید؟", "هل أجريت عملية تصغير المعدة؟", "Have you had stomach reduction surgery?"], YN, [0], ["Ameliyatın türü ve yılı", "نوع عمل و سال آن", "نوع العملية وسنتها", "Type of operation and the year"]],
+    ["tattoo", "one", ["Dövmeniz var mı?", "آیا تاتو دارید؟", "هل لديك وشم؟", "Do you have a tattoo?"], YN, [0], ["Nerede ve hangi yıl yapıldı?", "کجای بدن و در چه سالی؟", "أين وفي أي سنة؟", "Where on the body, and in which year?"]],
+    ["dye", "one", ["Saç, kaş vb. için yapay boya kullanıyor musunuz?", "آیا برای مو، ابرو و غیره از رنگ مصنوعی استفاده می‌کنید؟", "هل تستخدم صبغة صناعية للشعر أو الحواجب ونحوها؟", "Do you use artificial dye for hair, eyebrows and so on?"], YN, [0], ["Hangi boya ve ne sıklıkta?", "کدام رنگ و هر چند وقت یک بار؟", "أي صبغة وكم مرة؟", "Which dye, and how often?"]],
+    ["smoke", "use", ["Sigara kullanıyor musunuz?", "آیا سیگار مصرف می‌کنید؟", "هل تدخن؟", "Do you smoke?"], USE],
+    ["alcohol", "use", ["Alkol kullanıyor musunuz?", "آیا مشروبات الکلی مصرف می‌کنید؟", "هل تتناول الكحول؟", "Do you drink alcohol?"], USE],
+    ["sleep", "text", ["Geceleri genellikle saat kaçta uyursunuz?", "شب‌ها معمولاً چه ساعتی می‌خوابید؟", "في أي ساعة تنام عادة ليلا؟", "What time do you usually go to sleep at night?"]],
+    ["wake", "text", ["Sabahları genellikle saat kaçta uyanırsınız?", "صبح‌ها معمولاً چه ساعتی بیدار می‌شوید؟", "في أي ساعة تستيقظ عادة صباحا؟", "What time do you usually wake up in the morning?"]],
+    ["thermal", "one", ["Yaşıtlarınıza göre çok mu üşürsünüz, çok mu sıcaklarsınız?", "نسبت به هم‌سن‌هایتان سرمایی هستید یا گرمایی؟", "هل تتأثر بالبرد أم بالحر مقارنة بمن هم في عمرك؟", "Compared with people your age, do you feel the cold or the heat more?"], O("Sıcağa çok duyarlıyım|بسیار گرمایی|أتأثر بالحر كثيرا|I feel the heat very much/Sıcağa duyarlıyım|گرمایی|أتأثر بالحر|I feel the heat/Normal|معمولی|طبيعي|Normal/Soğuğa duyarlıyım|سرمایی|أتأثر بالبرد|I feel the cold/Soğuğa çok duyarlıyım|بسیار سرمایی|أتأثر بالبرد كثيرا|I feel the cold very much/Tüm mevsimlerde sıcağa duyarlıyım|در تمام فصول گرمایی|أتأثر بالحر في جميع الفصول|I feel the heat in every season/Tüm mevsimlerde soğuğa duyarlıyım|در تمام فصول سرمایی|أتأثر بالبرد في جميع الفصول|I feel the cold in every season"), [0, 1, 2, 3, 4, 5, 6], ["Açıklama (isterseniz)", "توضیح (اگر می‌خواهید)", "ملاحظات (إن أردت)", "Notes (if you wish)"]],
+    ["constip", "one", ["Kabızlığınız var mı?", "آیا یبوست دارید؟", "هل تعاني من الإمساك؟", "Do you have constipation?"], O("Evet|بله|نعم|Yes/Hayır|خیر|لا|No/Dikkat etmedim|دقت نکردم|لم أنتبه|I have not noticed")],
+    ["bowel", "one", ["Ne sıklıkta büyük abdeste çıkarsınız?", "هر چند وقت یک بار دفع مدفوع دارید؟", "كم مرة تتبرز عادة؟", "How often do you have a bowel movement?"], O("Günde 1 kez|روزی یک بار|مرة يوميا|Once a day/Günde 2 kez|روزی دو بار|مرتان يوميا|Twice a day/Günde 3 kez veya daha fazla|روزی سه بار یا بیشتر|ثلاث مرات يوميا أو أكثر|3 times a day or more/2 günde bir|هر ۲ روز یک بار|مرة كل يومين|Once every 2 days/3 günde bir veya daha seyrek|هر ۳ روز یک بار یا کمتر|مرة كل ٣ أيام أو أقل|Once every 3 days or less often"), [0, 1, 2, 3, 4], ["Açıklama (isterseniz)", "توضیح (اگر می‌خواهید)", "ملاحظات (إن أردت)", "Notes (if you wish)"]],
+    ["taste", "one", ["Sabahları ağzınızda nasıl bir tat olur?", "صبح‌ها چه طعمی در دهان دارید؟", "ما الطعم في فمك صباحا؟", "What taste do you have in your mouth in the morning?"], O("Normal|معمولی|طبيعي|Normal/Bitter gibi acı|تلخ مانند بیتر|مر مثل الشوكولاتة المرة|Bitter, like dark chocolate/Biber gibi acı|تند مانند فلفل|حار مثل الفلفل|Hot, like pepper/Ekşi|ترش|حامض|Sour/Tuzlu|شور|مالح|Salty/Tatlı|شیرین|حلو|Sweet/Tatsız|بی‌مزه|بلا طعم|No taste/Buruk|گس|قابض|Astringent (dry, puckering)/Dikkat etmedim|دقت نکردم|لم أنتبه|I have not noticed"), [0, 1, 2, 3, 4, 5, 6, 7, 8], ["Açıklama (isterseniz)", "توضیح (اگر می‌خواهید)", "ملاحظات (إن أردت)", "Notes (if you wish)"]],
+    ["meals", "one", ["Günde kaç ana öğün yersiniz?", "روزی چند وعدهٔ غذای اصلی می‌خورید؟", "كم وجبة رئيسية تأكل يوميا؟", "How many main meals do you eat a day?"], O("1|۱|١|1/2|۲|٢|2/3|۳|٣|3"), [0, 1, 2], ["Açıklama", "توضیح", "ملاحظات", "Notes"]],
+    ["tea", "one", ["Çay içer misiniz?", "آیا چای می‌نوشید؟", "هل تشرب الشاي؟", "Do you drink tea?"], YN, [0], ["Günde ortalama kaç bardak?", "روزی میانگین چند لیوان؟", "كم كوبا يوميا في المتوسط؟", "How many glasses a day on average?"], "line"],
+    ["coffee", "one", ["Kahve içer misiniz?", "آیا قهوه می‌نوشید؟", "هل تشرب القهوة؟", "Do you drink coffee?"], YN, [0], ["Günde ortalama kaç fincan?", "روزی میانگین چند فنجان؟", "كم فنجانا يوميا في المتوسط؟", "How many cups a day on average?"], "line"],
+    ["soda", "one", ["Gazlı içecek içer misiniz?", "آیا نوشابهٔ گازدار می‌نوشید؟", "هل تشرب المشروبات الغازية؟", "Do you drink fizzy drinks?"], YN, [0], ["Günde ortalama ne kadar?", "روزی میانگین چه مقدار؟", "ما الكمية اليومية في المتوسط؟", "How much a day on average?"], "line"],
+    ["withmeal", "one", ["Yemekle birlikte su veya çay içer misiniz?", "آیا همراه غذا آب یا چای می‌نوشید؟", "هل تشرب الماء أو الشاي مع الطعام؟", "Do you drink water or tea with your meals?"], YN, [0], ["Hangisi ve ne kadar?", "کدام و چه مقدار؟", "ماذا وما الكمية؟", "Which one, and how much?"]],
+    ["period", "one", ["Adet düzeniniz nasıl?", "وضعیت پریود شما چگونه است؟", "كيف هي دورتك الشهرية؟", "How are your periods?"], O("Düzenli|منظم|منتظمة|Regular/Düzensiz|نامنظم|غير منتظمة|Irregular/Menopoz|یائسگی|انقطاع الطمث|Menopause/Adet görmüyorum|پریود ندارم|لا توجد دورة شهرية|I do not have periods/Erken menopoz|یائسگی زودرس|انقطاع الطمث المبكر|Early menopause/Bana uygun değil|شامل من نمی‌شود|لا ينطبق علي|Does not apply to me"), [0, 1, 2, 3, 4, 5], ["Açıklama (isterseniz)", "توضیح (اگر می‌خواهید)", "ملاحظات (إن أردت)", "Notes (if you wish)"]],
+    ["habits", "one", ["Diğer günlük alışkanlıklarınız var mı?", "عادت‌های روزانهٔ دیگری دارید؟", "هل لديك عادات يومية أخرى؟", "Do you have any other daily habits?"], YN, [0], ["Açıklama", "توضیح", "ملاحظات", "Notes"]],
+    ["follow", "one", ["Takip mesajı almak ister misiniz?", "آیا مایل به دریافت پیام پیگیری هستید؟", "هل ترغب في تلقي رسائل المتابعة؟", "Would you like to receive follow-up messages?"], O("Evet, WhatsApp ile|بله، با واتساپ|نعم، عبر واتساب|Yes, by WhatsApp/Evet, Telegram ile|بله، با تلگرام|نعم، عبر تلغرام|Yes, by Telegram/Hayır|خیر|لا|No")],
+    ["notes", "long", ["Eklemek istediğiniz başka bir şey var mı?", "چیز دیگری هست که بخواهید بنویسید؟", "هل تريد إضافة شيء آخر؟", "Is there anything else you would like to add?"]],
+    ["docs", "info", ["Sizden ricamız", "خواهش ما از شما", "رجاؤنا منكم", "Our request to you"], , , ["Elinizde kan tahlili, röntgen / MR / BT / ultrason sonucu veya başka rapor, fotoğraf ya da video varsa, lütfen bunları bize ayrıca mesajla gönderin.|Sizin için bir sakıncası yoksa, belirtileri daha iyi değerlendirebilmemiz için yüzünüzün net bir fotoğrafını da gönderin (isteğe bağlı).", "اگر آزمایش خون، رادیولوژی، ام‌آرآی، سی‌تی، سونوگرافی یا گزارش، عکس و ویدیوی دیگری دارید، لطفاً آن‌ها را جداگانه با پیام برای ما بفرستید.|اگر برایتان مانعی ندارد، لطفاً برای بررسی بهتر علائم، یک عکس واضح از صورتتان هم بفرستید (اختیاری).", "إذا كانت لديكم تحاليل دم أو أشعة أو رنين مغناطيسي أو تصوير مقطعي أو موجات فوق صوتية أو أي تقرير أو صورة أو فيديو آخر، فنرجو إرسالها إلينا في رسالة منفصلة.|وإن لم يكن لديكم مانع، نرجو أيضا إرسال صورة واضحة لوجهكم لتقييم الأعراض بشكل أفضل (اختياري).", "If you have blood tests, X-ray, MRI, CT or ultrasound results, or any other report, photo or video, please send them to us separately by message.|If you do not mind, please also send a clear photo of your face, so that we can assess the symptoms better (optional)."]]
+  ];
+  const LANDS = "IR SY IQ AZ DE NL SA AF AL DZ AD AO AG AR AM AU AT BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE GH GR GD GT GN GW GY HT HN HU IS IN ID IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH TW TJ TZ TH TL TG TO TT TN TM TV UG UA AE GB US UY UZ VU VA VE VN XK YE ZM ZW".split(" ");
+  const CITY = {
+    TR: O("Samsun|سامسون|سامسون|Samsun/Bafra|بافرا|بافرا|Bafra/İstanbul|استانبول|إسطنبول|Istanbul/Ankara|آنکارا|أنقرة|Ankara/İzmir|ازمیر|إزمير|Izmir/Ordu|اردو|أوردو|Ordu/Sinop|سینوپ|سينوب|Sinop/Trabzon|ترابزون|طرابزون|Trabzon"),
+    IR: O("Tahran|تهران|طهران|Tehran/Tebriz|تبریز|تبريز|Tabriz/Meşhed|مشهد|مشهد|Mashhad/İsfahan|اصفهان|أصفهان|Isfahan/Şiraz|شیراز|شيراز|Shiraz/Kerec|کرج|كرج|Karaj/Urmiye|ارومیه|أرومية|Urmia/Kum|قم|قم|Qom"),
+    SY: O("Şam|دمشق|دمشق|Damascus/Halep|حلب|حلب|Aleppo/Humus|حمص|حمص|Homs/Hama|حما|حماة|Hama/Lazkiye|لاذقیه|اللاذقية|Latakia/İdlib|ادلب|إدلب|Idlib"),
+    IQ: O("Bağdat|بغداد|بغداد|Baghdad/Basra|بصره|البصرة|Basra/Musul|موصل|الموصل|Mosul/Erbil|اربیل|أربيل|Erbil/Kerkük|کرکوک|كركوك|Kirkuk/Süleymaniye|سلیمانیه|السليمانية|Sulaymaniyah"),
+    AZ: O("Bakü|باکو|باكو|Baku/Gence|گنجه|كنجة|Ganja/Sumgayıt|سومقاییت|سومقاييت|Sumqayit/Nahçıvan|نخجوان|نخجوان|Nakhchivan"),
+    DE: O("Berlin|برلین|برلين|Berlin/Hamburg|هامبورگ|هامبورغ|Hamburg/Münih|مونیخ|ميونخ|Munich/Köln|کلن|كولونيا|Cologne/Frankfurt|فرانکفورت|فرانكفورت|Frankfurt/Stuttgart|اشتوتگارت|شتوتغارت|Stuttgart"),
+    NL: O("Amsterdam|آمستردام|أمستردام|Amsterdam/Rotterdam|روتردام|روتردام|Rotterdam/Lahey|لاهه|لاهاي|The Hague/Utrecht|اوترخت|أوتريخت|Utrecht"),
+    SA: O("Riyad|ریاض|الرياض|Riyadh/Cidde|جده|جدة|Jeddah/Mekke|مکه|مكة|Mecca/Medine|مدینه|المدينة|Medina/Dammam|دمام|الدمام|Dammam")
+  };
+  const PROV = "Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkâri,Hatay,Iğdır,Isparta,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Osmaniye,Rize,Sakarya,Siirt,Sivas,Şanlıurfa,Şırnak,Tekirdağ,Tokat,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak".split(",");
+  const NAMES = { "tr": ["Türkiye", "İran", "Suriye", "Irak", "Azerbaycan", "Almanya", "Hollanda", "Suudi Arabistan", "Afganistan", "Arnavutluk", "Cezayir", "Andorra", "Angola", "Antigua ve Barbuda", "Arjantin", "Ermenistan", "Avustralya", "Avusturya", "Bahamalar", "Bahreyn", "Bangladeş", "Barbados", "Belarus", "Belçika", "Belize", "Benin", "Butan", "Bolivya", "Bosna-Hersek", "Botsvana", "Brezilya", "Brunei", "Bulgaristan", "Burkina Faso", "Burundi", "Kamboçya", "Kamerun", "Kanada", "Cabo Verde", "Orta Afrika Cumhuriyeti", "Çad", "Şili", "Çin", "Kolombiya", "Komorlar", "Kongo - Brazavil", "Kongo - Kinşasa", "Kosta Rika", "Côte d’Ivoire", "Hırvatistan", "Küba", "Kıbrıs", "Çekya", "Danimarka", "Cibuti", "Dominika", "Dominik Cumhuriyeti", "Ekvador", "Mısır", "El Salvador", "Ekvator Ginesi", "Eritre", "Estonya", "Esvatini", "Etiyopya", "Fiji", "Finlandiya", "Fransa", "Gabon", "Gambiya", "Gürcistan", "Gana", "Yunanistan", "Grenada", "Guatemala", "Gine", "Gine-Bissau", "Guyana", "Haiti", "Honduras", "Macaristan", "İzlanda", "Hindistan", "Endonezya", "İrlanda", "İsrail", "İtalya", "Jamaika", "Japonya", "Ürdün", "Kazakistan", "Kenya", "Kiribati", "Kuveyt", "Kırgızistan", "Laos", "Letonya", "Lübnan", "Lesotho", "Liberya", "Libya", "Liechtenstein", "Litvanya", "Lüksemburg", "Madagaskar", "Malavi", "Malezya", "Maldivler", "Mali", "Malta", "Marshall Adaları", "Moritanya", "Mauritius", "Meksika", "Mikronezya", "Moldova", "Monako", "Moğolistan", "Karadağ", "Fas", "Mozambik", "Myanmar (Burma)", "Namibya", "Nauru", "Nepal", "Yeni Zelanda", "Nikaragua", "Nijer", "Nijerya", "Kuzey Kore", "Kuzey Makedonya", "Norveç", "Umman", "Pakistan", "Palau", "Filistin Bölgeleri", "Panama", "Papua Yeni Gine", "Paraguay", "Peru", "Filipinler", "Polonya", "Portekiz", "Katar", "Romanya", "Rusya", "Ruanda", "Saint Kitts ve Nevis", "Saint Lucia", "Saint Vincent ve Grenadinler", "Samoa", "San Marino", "Sao Tome ve Principe", "Senegal", "Sırbistan", "Seyşeller", "Sierra Leone", "Singapur", "Slovakya", "Slovenya", "Solomon Adaları", "Somali", "Güney Afrika", "Güney Kore", "Güney Sudan", "İspanya", "Sri Lanka", "Sudan", "Surinam", "İsveç", "İsviçre", "Tayvan", "Tacikistan", "Tanzanya", "Tayland", "Timor-Leste", "Togo", "Tonga", "Trinidad ve Tobago", "Tunus", "Türkmenistan", "Tuvalu", "Uganda", "Ukrayna", "Birleşik Arap Emirlikleri", "Birleşik Krallık", "Amerika Birleşik Devletleri", "Uruguay", "Özbekistan", "Vanuatu", "Vatikan", "Venezuela", "Vietnam", "Kosova", "Yemen", "Zambiya", "Zimbabve"], "fa": ["ترکیه", "ایران", "سوریه", "عراق", "جمهوری آذربایجان", "آلمان", "هلند", "عربستان سعودی", "افغانستان", "آلبانی", "الجزایر", "آندورا", "آنگولا", "آنتیگوا و باربودا", "آرژانتین", "ارمنستان", "استرالیا", "اتریش", "باهاما", "بحرین", "بنگلادش", "باربادوس", "بلاروس", "بلژیک", "بلیز", "بنین", "بوتان", "بولیوی", "بوسنی و هرزگوین", "بوتسوانا", "برزیل", "برونئی", "بلغارستان", "بورکینافاسو", "بوروندی", "کامبوج", "کامرون", "کانادا", "کیپ‌ورد", "جمهوری افریقای مرکزی", "چاد", "شیلی", "چین", "کلمبیا", "کومور", "کنگو - برازویل", "کنگو - کینشاسا", "کاستاریکا", "ساحل عاج", "کرواسی", "کوبا", "قبرس", "چک", "دانمارک", "جیبوتی", "دومینیکا", "جمهوری دومینیکن", "اکوادور", "مصر", "السالوادور", "گینهٔ استوایی", "اریتره", "استونی", "اسواتینی", "اتیوپی", "فیجی", "فنلاند", "فرانسه", "گابن", "گامبیا", "گرجستان", "غنا", "یونان", "گرنادا", "گواتمالا", "گینه", "گینهٔ بیسائو", "گویان", "هائیتی", "هندوراس", "مجارستان", "ایسلند", "هند", "اندونزی", "ایرلند", "اسرائیل", "ایتالیا", "جامائیکا", "ژاپن", "اردن", "قزاقستان", "کنیا", "کیریباتی", "کویت", "قرقیزستان", "لائوس", "لتونی", "لبنان", "لسوتو", "لیبریا", "لیبی", "لیختن‌اشتاین", "لیتوانی", "لوکزامبورگ", "ماداگاسکار", "مالاوی", "مالزی", "مالدیو", "مالی", "مالت", "جزایر مارشال", "موریتانی", "موریس", "مکزیک", "میکرونزی", "مولداوی", "موناکو", "مغولستان", "مونته‌نگرو", "مراکش", "موزامبیک", "میانمار (برمه)", "نامیبیا", "نائورو", "نپال", "نیوزیلند", "نیکاراگوئه", "نیجر", "نیجریه", "کرهٔ شمالی", "مقدونیهٔ شمالی", "نروژ", "عمان", "پاکستان", "پالائو", "سرزمین‌های فلسطینی", "پاناما", "پاپوا گینهٔ نو", "پاراگوئه", "پرو", "فیلیپین", "لهستان", "پرتغال", "قطر", "رومانی", "روسیه", "رواندا", "سنت کیتس و نویس", "سنت لوسیا", "سنت وینسنت و گرنادین", "ساموآ", "سان‌مارینو", "سائوتومه و پرینسیپ", "سنگال", "صربستان", "سیشل", "سیرالئون", "سنگاپور", "اسلواکی", "اسلوونی", "جزایر سلیمان", "سومالی", "افریقای جنوبی", "کرهٔ جنوبی", "سودان جنوبی", "اسپانیا", "سری‌لانکا", "سودان", "سورینام", "سوئد", "سوئیس", "تایوان", "تاجیکستان", "تانزانیا", "تایلند", "تیمور-لسته", "توگو", "تونگا", "ترینیداد و توباگو", "تونس", "ترکمنستان", "تووالو", "اوگاندا", "اوکراین", "امارات متحدهٔ عربی", "بریتانیا", "ایالات متحده", "اروگوئه", "ازبکستان", "وانواتو", "واتیکان", "ونزوئلا", "ویتنام", "کوزوو", "یمن", "زامبیا", "زیمبابوه"], "ar": ["تركيا", "إيران", "سوريا", "العراق", "أذربيجان", "ألمانيا", "هولندا", "المملكة العربية السعودية", "أفغانستان", "ألبانيا", "الجزائر", "أندورا", "أنغولا", "أنتيغوا وبربودا", "الأرجنتين", "أرمينيا", "أستراليا", "النمسا", "جزر البهاما", "البحرين", "بنغلاديش", "بربادوس", "بيلاروس", "بلجيكا", "بليز", "بنين", "بوتان", "بوليفيا", "البوسنة والهرسك", "بوتسوانا", "البرازيل", "بروناي", "بلغاريا", "بوركينا فاسو", "بوروندي", "كمبوديا", "الكاميرون", "كندا", "الرأس الأخضر", "جمهورية أفريقيا الوسطى", "تشاد", "تشيلي", "الصين", "كولومبيا", "جزر القمر", "الكونغو - برازافيل", "الكونغو - كينشاسا", "كوستاريكا", "ساحل العاج", "كرواتيا", "كوبا", "قبرص", "التشيك", "الدانمرك", "جيبوتي", "دومينيكا", "جمهورية الدومينيكان", "الإكوادور", "مصر", "السلفادور", "غينيا الاستوائية", "إريتريا", "إستونيا", "إسواتيني", "إثيوبيا", "فيجي", "فنلندا", "فرنسا", "الغابون", "غامبيا", "جورجيا", "غانا", "اليونان", "غرينادا", "غواتيمالا", "غينيا", "غينيا بيساو", "غيانا", "هايتي", "هندوراس", "هنغاريا", "آيسلندا", "الهند", "إندونيسيا", "أيرلندا", "إسرائيل", "إيطاليا", "جامايكا", "اليابان", "الأردن", "كازاخستان", "كينيا", "كيريباتي", "الكويت", "قيرغيزستان", "لاوس", "لاتفيا", "لبنان", "ليسوتو", "ليبيريا", "ليبيا", "ليختنشتاين", "ليتوانيا", "لوكسمبورغ", "مدغشقر", "ملاوي", "ماليزيا", "جزر المالديف", "مالي", "مالطا", "جزر مارشال", "موريتانيا", "موريشيوس", "المكسيك", "ميكرونيزيا", "مولدوفا", "موناكو", "منغوليا", "الجبل الأسود", "المغرب", "موزمبيق", "ميانمار (بورما)", "ناميبيا", "ناورو", "نيبال", "نيوزيلندا", "نيكاراغوا", "النيجر", "نيجيريا", "كوريا الشمالية", "مقدونيا الشمالية", "النرويج", "عُمان", "باكستان", "بالاو", "الأراضي الفلسطينية", "بنما", "بابوا غينيا الجديدة", "باراغواي", "بيرو", "الفلبين", "بولندا", "البرتغال", "قطر", "رومانيا", "روسيا", "رواندا", "سانت كيتس ونيفيس", "سانت لوسيا", "سانت فنسنت وجزر غرينادين", "ساموا", "سان مارينو", "ساو تومي وبرينسيبي", "السنغال", "صربيا", "سيشل", "سيراليون", "سنغافورة", "سلوفاكيا", "سلوفينيا", "جزر سليمان", "الصومال", "جنوب أفريقيا", "كوريا الجنوبية", "جنوب السودان", "إسبانيا", "سريلانكا", "السودان", "سورينام", "السويد", "سويسرا", "تايوان", "طاجيكستان", "تنزانيا", "تايلاند", "تيمور - ليشتي", "توغو", "تونغا", "ترينيداد وتوباغو", "تونس", "تركمانستان", "توفالو", "أوغندا", "أوكرانيا", "الإمارات العربية المتحدة", "المملكة المتحدة", "الولايات المتحدة", "أورغواي", "أوزبكستان", "فانواتو", "الفاتيكان", "فنزويلا", "فيتنام", "كوسوفو", "اليمن", "زامبيا", "زيمبابوي"], "en": ["Türkiye", "Iran", "Syria", "Iraq", "Azerbaijan", "Germany", "Netherlands", "Saudi Arabia", "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua & Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia & Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo - Brazzaville", "Congo - Kinshasa", "Costa Rica", "Côte d’Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar (Burma)", "Namibia", "Nauru", "Nepal", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestinian Territories", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "St. Kitts & Nevis", "St. Lucia", "St. Vincent & Grenadines", "Samoa", "San Marino", "São Tomé & Príncipe", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad & Tobago", "Tunisia", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Kosovo", "Yemen", "Zambia", "Zimbabwe"] }, CODES = ["TR", "IR", "SY", "IQ", "AZ", "DE", "NL", "SA", "AF", "AL", "DZ", "AD", "AO", "AG", "AR", "AM", "AU", "AT", "BS", "BH", "BD", "BB", "BY", "BE", "BZ", "BJ", "BT", "BO", "BA", "BW", "BR", "BN", "BG", "BF", "BI", "KH", "CM", "CA", "CV", "CF", "TD", "CL", "CN", "CO", "KM", "CG", "CD", "CR", "CI", "HR", "CU", "CY", "CZ", "DK", "DJ", "DM", "DO", "EC", "EG", "SV", "GQ", "ER", "EE", "SZ", "ET", "FJ", "FI", "FR", "GA", "GM", "GE", "GH", "GR", "GD", "GT", "GN", "GW", "GY", "HT", "HN", "HU", "IS", "IN", "ID", "IE", "IL", "IT", "JM", "JP", "JO", "KZ", "KE", "KI", "KW", "KG", "LA", "LV", "LB", "LS", "LR", "LY", "LI", "LT", "LU", "MG", "MW", "MY", "MV", "ML", "MT", "MH", "MR", "MU", "MX", "FM", "MD", "MC", "MN", "ME", "MA", "MZ", "MM", "NA", "NR", "NP", "NZ", "NI", "NE", "NG", "KP", "MK", "NO", "OM", "PK", "PW", "PS", "PA", "PG", "PY", "PE", "PH", "PL", "PT", "QA", "RO", "RU", "RW", "KN", "LC", "VC", "WS", "SM", "ST", "SN", "RS", "SC", "SL", "SG", "SK", "SI", "SB", "SO", "ZA", "KR", "SS", "ES", "LK", "SD", "SR", "SE", "CH", "TW", "TJ", "TZ", "TH", "TL", "TG", "TO", "TT", "TN", "TM", "TV", "UG", "UA", "AE", "GB", "US", "UY", "UZ", "VU", "VA", "VE", "VN", "XK", "YE", "ZM", "ZW"], land = (c) => NAMES[L[s.l]][CODES.indexOf(c)] || c;
+  const place = (id, a) => {
+    var _a2, _b2;
+    return id !== "city" ? a.v ? land(a.v) : "" : a.v === "*" ? a.more : ((_b2 = (CITY[(_a2 = s.a.country) == null ? void 0 : _a2.v] || []).find((c) => c[0] === a.v)) == null ? void 0 : _b2[s.l]) || a.v || "";
+  };
+  const NUM = /^\s*[0-9۰-۹٠-٩]+[.)](?:\s+|$)/, mark = (n) => String(n).replace(/\d/g, (d) => ["0123456789", "۰۱۲۳۴۵۶۷۸۹", "٠١٢٣٤٥٦٧٨٩", "0123456789"][s.l][d]) + ". ";
+  const tidy = (v) => v.split("\n").filter((x) => x.replace(NUM, "").trim()).map((x, k) => mark(k + 1) + x.replace(NUM, "").trim()).join("\n");
+  const KIN = O("Baba|پدر|الأب|Father/Anne|مادر|الأم|Mother/Kız kardeş|خواهر|الأخت|Sister/Erkek kardeş|برادر|الأخ|Brother/Çocuk|فرزند|الابن أو الابنة|Child/Anneanne|مادربزرگ مادری|الجدة لأم|Mother’s mother/Babaanne|مادربزرگ پدری|الجدة لأب|Father’s mother/Dede (anne)|پدربزرگ مادری|الجد لأم|Mother’s father/Dede (baba)|پدربزرگ پدری|الجد لأب|Father’s father/Amca|عمو|العم|Father’s brother/Hala|عمه|العمة|Father’s sister/Dayı|دایی|الخال|Mother’s brother/Teyze|خاله|الخالة|Mother’s sister/Diğer|سایر|آخر|Other");
+  const F = { year: ["Yıl", "سال", "السنة", "Year"], month: ["Ay", "ماه", "الشهر", "Month"], ill: ["Hastalık", "نام بیماری", "المرض", "Illness"], op: ["Ameliyat", "نام جراحی", "العملية", "Operation"], kin: ["Yakınlık", "نسبت با شما", "صلة القرابة", "Relation"], med: ["İlaç", "نام دارو", "اسم الدواء", "Medicine"], sup: ["Takviye", "نام مکمل", "اسم المكمل", "Supplement"], why: ["Ne için?", "برای چه؟", "لأي سبب؟", "What for?"], dose: ["Doz / sıklık", "مقدار و دفعات", "الجرعة وعدد المرات", "Dose / how often"], years: ["Kaç yıldır?", "چند سال است؟", "منذ كم سنة؟", "For how many years?"], notes: ["Açıklama", "توضیح", "ملاحظات", "Notes"], from: ["Hangi yıldan beri?", "از سال چند؟", "منذ أي سنة؟", "Since which year?"], dayPast: ["Günde ortalama kaç adet içiyordunuz?", "روزی میانگین چند عدد می‌کشیدید؟", "كم سيجارة كنت تدخن يوميا في المتوسط؟", "How many a day did you smoke on average?"], amountPast: ["Ne kadar, ne sıklıkta içiyordunuz?", "چه مقدار و هر چند وقت می‌نوشیدید؟", "ما الكمية التي كنت تشربها وكم مرة؟", "How much and how often did you drink?"], began: ["Hangi yıl başladınız?", "سال چند شروع کردید؟", "في أي سنة بدأت؟", "Which year did you start?"], quit: ["Kaç yıl önce bıraktınız?", "چند سال است ترک کرده‌اید؟", "منذ كم سنة توقفت؟", "How many years ago did you stop?"], day: ["Günde ortalama kaç adet?", "روزی میانگین چند عدد؟", "كم سيجارة يوميا في المتوسط؟", "How many a day on average?"], amount: ["Ne kadar, ne sıklıkta?", "چه مقدار و هر چند وقت؟", "ما الكمية وكم مرة؟", "How much and how often?"] };
+  const ROWS = {
+    smoke: [[["from", "from", 1, 1], ["from", "began", 1, 2], ["quit", "quit", 1, 2], ["day", "day", 1, 1], ["day", "dayPast", 0, 2], ["notes", "notes"]]],
+    alcohol: [[["from", "from", 1, 1], ["from", "began", 1, 2], ["quit", "quit", 1, 2], ["amount", "amount", 1, 1], ["amount", "amountPast", 0, 2], ["notes", "notes"]]],
+    history: [[["year", "year", 1], ["name", "ill", 1], ["notes", "notes"]], ["＋ Hastalık ekle", "＋ افزودن بیماری", "＋ إضافة مرض", "＋ Add an illness"]],
+    family: [[["name", "ill", 1], ["kin", "kin", 1], ["notes", "notes"]], ["＋ Hastalık ekle", "＋ افزودن بیماری", "＋ إضافة مرض", "＋ Add an illness"]],
+    surgery: [[["year", "year", 1], ["name", "op", 1], ["notes", "notes"]], ["＋ Ameliyat ekle", "＋ افزودن جراحی", "＋ إضافة عملية", "＋ Add an operation"]],
+    meds: [[["name", "med", 1], ["why", "why", 1], ["dose", "dose", 1], ["years", "years", 1], ["notes", "notes"]], ["＋ İlaç ekle", "＋ افزودن دارو", "＋ إضافة دواء", "＋ Add a medicine"]],
+    supp: [[["name", "sup", 1], ["why", "why", 1], ["dose", "dose", 1], ["years", "years", 1], ["notes", "notes"]], ["＋ Takviye ekle", "＋ افزودن مکمل", "＋ إضافة مكمل", "＋ Add a supplement"]]
+  };
+  const used = (a) => (a.rows || []).filter((x) => Object.values(x).some((y) => String(y).trim()));
+  const monthName = (m, w = "long") => new Intl.DateTimeFormat(["tr", "fa-u-ca-gregory", "ar-u-ca-gregory", "en-GB"][s.l], { month: w }).format(new Date(2024, m, 1));
+  const digit = (n) => mark(n).slice(0, -2);
+  const YEAR = ["year", "from"], fits = (id, v) => ROWS[id][0].filter((f) => f[3] === void 0 || f[3] === v);
+  const rowText = (id, x, v) => fits(id, v).map(([k, name]) => {
+    var _a2;
+    return !String((_a2 = x[k]) != null ? _a2 : "").trim() ? "" : k === "month" ? monthName(+x[k]) : k === "kin" ? KIN[x[k]][s.l] : k === "year" ? digit(x[k]) : ["years", "from", "quit", "day"].includes(k) ? F[name][s.l] + " " + (YEAR.includes(k) ? digit(x[k]) : x[k]) : "⁨" + String(x[k]).trim() + "⁩";
+  }).filter(Boolean).join(" · ");
+  const P = [
+    [["sex", "name", "birth", "phone"], ["Kimlik bilgileriniz", "مشخصات شما", "بياناتك", "About you"]],
+    [["height", "weight", "blood", "marital"], ["Genel bilgiler", "اطلاعات عمومی", "معلومات عامة", "General information"]],
+    [["country", "city", "origin", "job", "shift"], ["Yaşadığınız yer ve işiniz", "محل زندگی و کار شما", "مكان إقامتك وعملك", "Where you live and your work"]],
+    [["complaints"], ["Şikâyetleriniz", "شکایت‌های شما", "شكاواك", "Your complaints"]],
+    [["history", "family"], ["Hastalık geçmişi", "سابقهٔ بیماری", "التاريخ المرضي", "Medical history"]],
+    [["surgery", "meds", "supp", "allergy"], ["Ameliyat, ilaç ve alerji", "جراحی، دارو و حساسیت", "العمليات والأدوية والحساسية", "Operations, medicines, allergies"]],
+    [["cosmetic", "gastric", "tattoo", "dye"], ["Estetik ve diğer işlemler", "اعمال زیبایی و موارد دیگر", "عمليات التجميل وأمور أخرى", "Cosmetic and other procedures"]],
+    [["smoke", "alcohol"], ["Sigara ve alkol", "سیگار و مشروبات", "التدخين والكحول", "Smoking and alcohol"]],
+    [["sleep", "wake", "thermal"], ["Uyku, sıcak ve soğuk", "خواب، گرما و سرما", "النوم والحر والبرد", "Sleep, heat and cold"]],
+    [["meals", "tea", "coffee", "soda", "withmeal"], ["Yemek ve içecek", "غذا و نوشیدنی", "الطعام والشراب", "Food and drink"]],
+    [["constip", "bowel", "taste", "period"], ["Vücut düzeniniz", "نظم معمول بدن", "انتظام الجسم", "Your usual routine"]],
+    [["habits", "follow", "notes", "docs"], ["Son olarak", "در پایان", "أخيرا", "Finally"]]
+  ];
+  const MUST = ["sex", "name", "birth", "country", "city", "complaints", "history", "surgery", "meds", "supp", "allergy"];
+  const star = () => el("span", { className: "star", textContent: " *" });
+  const HALF = ["height", "weight", "sleep", "wake"];
+  let s = { p: 5, l: null, i: -1, a: {}, edit: false };
+  const list = () => Q.filter((q) => {
+    var _a2;
+    return q[0] !== "period" || ((_a2 = s.a.sex) == null ? void 0 : _a2.v) === 0;
+  }), t = (k) => U[k][s.l];
+  const el = (tag, p = {}, ...c) => {
+    const e = Object.assign(document.createElement(tag), p);
+    e.append(...c);
+    return e;
+  };
+  const answer = (q) => {
+    var _a2, _b2, _c2;
+    const a = s.a[q[0]];
+    if (!a) return "";
+    if (q[1] === "name") return [a.v, a.more].map((x) => (x || "").trim()).filter(Boolean).join(" ");
+    if (q[1] === "use") return a.v >= 0 && a.v !== null ? [q[3][a.v][s.l], a.v ? rowText(q[0], ((_a2 = a.rows) == null ? void 0 : _a2[0]) || {}, a.v) : ""].filter(Boolean).join("\n") : "";
+    if (q[1] === "rows") {
+      const u = a.v === 0 ? used(a) : [];
+      return a.v === null || a.v === void 0 ? "" : u.length ? u.map((x, n) => mark(n + 1) + rowText(q[0], x)).join("\n") : q[3][a.v][s.l];
+    }
+    if (q[1] === "place") return place(q[0], a);
+    return [q[1] === "one" ? (_b2 = q[3][a.v]) == null ? void 0 : _b2[s.l] : a.v, ((_c2 = q[4]) == null ? void 0 : _c2.includes(a.v)) ? a.more : ""].filter(Boolean).join("\n");
+  };
+  const shown = (i) => list().filter((q) => P[i][0].includes(q[0])).sort((x, y) => P[i][0].indexOf(x[0]) - P[i][0].indexOf(y[0]));
+  let cal = { open: false, d: "", m: "", y: "" };
+  const today = () => {
+    const d = /* @__PURE__ */ new Date();
+    return [d.getDate(), d.getMonth() + 1].map((x) => String(x).padStart(2, "0")).join(".") + "." + d.getFullYear();
+  };
+  const plain = (v) => String(v != null ? v : "").replace(/[\u2066-\u2069]/g, "").replace(/\|/g, "/").split("\n").map((x) => x.trim().replace(/^#+\s*/, "")).filter(Boolean);
+  const FORM = 1;
+  const EMPTY = () => ({ p: 5, l: null, i: -1, a: {}, edit: false });
+  let seen = false;
+  addEventListener("scroll", look2, { passive: true });
+  addEventListener("resize", look2);
+  if (window.ResizeObserver) new ResizeObserver(look2).observe($("body"));
+  else setInterval(look2, 400);
+  let stopped = false;
+  const realDate = (v) => {
+    const [d, m, y] = v.split(".").map(Number), D = new Date(y, m - 1, d);
+    return y > 1899 && D.getMonth() === m - 1 && D.getDate() === d && D <= /* @__PURE__ */ new Date();
+  };
+  const SHORT = /^(mg|ml|gr|kg|cm|mm|dr|prof|doç|vb|vs|örn|yak|tb|tab|mah|cad|sok|no|st|mr|mrs|ms|approx|etc|e\.g|i\.e)$/i;
+  const ANY = { includes: (i) => i === "birth" || /^(meds|supp)-\d+-(name|dose)$/.test(i) };
+  document.addEventListener("input", (e) => {
+    var _a2;
+    const f = e.target;
+    if (s.l === null || !((_a2 = f.matches) == null ? void 0 : _a2.call(f, "#body input,#body textarea"))) return;
+    const rtl = s.l === 1 || s.l === 2, num = f.inputMode === "decimal", name = f.id === "name" || f.id === "surname";
+    const tel = f.type === "tel", clean = (v2) => {
+      if (tel) return v2.replace(/[۰-۹٠-٩]/g, (d) => d.charCodeAt(0) & 15).replace(/[^0-9+() -]/g, "");
+      const own = ["0123456789", "۰۱۲۳۴۵۶۷۸۹", "٠١٢٣٤٥٦٧٨٩", "0123456789"][s.l];
+      if (!rtl || !ANY.includes(f.id)) v2 = v2.replace(/[0-9۰-۹٠-٩]/g, (d) => own[/[0-9]/.test(d) ? +d : d.charCodeAt(0) & 15]);
+      if (num) return v2.replace(/[^0-9۰-۹٠-٩.,٫]/g, "");
+      if (!ANY.includes(f.id)) v2 = v2.replace(/\p{L}/gu, (c2) => (rtl ? /\p{Script=Arabic}/u : /\p{Script=Latin}/u).test(c2) ? c2 : "");
+      if (s.l === 1) v2 = v2.replace(/ك/g, "ک").replace(/[يى]/g, "ی");
+      if (s.l === 2) v2 = v2.replace(/ک/g, "ك").replace(/ی/g, "ي");
+      return name ? v2.trimStart() : v2;
+    };
+    const v = f.value, p = f.selectionStart;
+    let c = clean(v), q = clean(v.slice(0, p)).length;
+    const refused = c.length < (name ? v.trimStart() : v).length;
+    if (name && !rtl) {
+      const up = (x) => x.toLocaleUpperCase(L[s.l]);
+      q = up(c.slice(0, q)).length;
+      c = up(c);
+    }
+    if (!name && !rtl && !num && !tel && f.id !== "birth") c = sentences2(c, f.id === "city-more");
+    if (c !== v) {
+      f.value = c;
+      f.setSelectionRange(q, q);
+    }
+    const lost = v.replace(/[^\p{L}]/gu, "").split("").filter((x) => !c.includes(x)).join("");
+    if (refused || f.id === "birth" && /\p{L}/u.test(v)) warn2(f, tel ? t("digits") + "⁦+90 555 123 45 67⁩" : num || f.id === "birth" ? t("digits") + ({ height: "170", weight: "70" }[f.id] || (num ? "5" : "05.03.1955")) : t((rtl ? /\p{Script=Latin}/u : /\p{Script=Arabic}/u).test(lost) ? "letters" : "other"));
+    else if (f.id === "birth") {
+      if (v.length === 10 && !realDate(v)) warn2(f, t("noDate"));
+      else warn2(f);
+    } else if (!/\s/.test(v[p - 1] || "x")) warn2(f);
+  }, true);
+  document.addEventListener("change", (e) => {
+    if (e.target.type === "tel" && e.target.value && e.target.value.replace(/\D/g, "").length < 10) warn2(e.target, t("halfPhone"));
+    if (e.target.id === "birth" && e.target.value && e.target.value.length < 10) warn2(e.target, t("halfDate"));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") e.preventDefault();
+  });
+  for (const kind of ["input", "change", "click"]) document.addEventListener(kind, (e) => {
+    var _a2, _b2;
+    if (!((_b2 = (_a2 = e.target).closest) == null ? void 0 : _b2.call(_a2, "#body"))) return;
+    const open = [...document.querySelectorAll("#body .need")].map((x) => x.dataset.box);
+    if (open.length && s.i >= 0 && s.i < P.length) needs2(open);
+  });
+  const DRAFT = "intake-draft", WEEK = 7 * 864e5;
+  const forget = () => {
+    try {
+      localStorage.removeItem(DRAFT);
+    } catch (e) {
+    }
+  };
+  const keep = () => {
+    var _a2, _b2, _c2;
+    (_c2 = (_b2 = (_a2 = window.claude) == null ? void 0 : _a2.hot) == null ? void 0 : _b2.snapshot) == null ? void 0 : _c2.call(_b2, () => s);
+    if (s.l === null || s.i > P.length + 1) return forget();
+    try {
+      localStorage.setItem(DRAFT, JSON.stringify({ at: Date.now(), s }));
+    } catch (e) {
+    }
+  };
+  const draft = () => {
+    var _a2;
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
+      if (d && ((_a2 = d.s) == null ? void 0 : _a2.p) === 5 && d.s.l !== null && Date.now() - d.at < WEEK) return d.s;
+      if (d) forget();
+    } catch (e) {
+    }
+    return null;
+  };
+  $("next").onclick = () => {
+    var _a2;
+    look2();
+    if (!seen) {
+      const room = $("nav").getBoundingClientRect().top;
+      scrollBy({ top: Math.max(160, room * 0.75), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
+    if (s.i >= 0 && s.i < P.length) {
+      const all = needs2(true);
+      if (all.length) {
+        const box = all[0][0], c = box.matches("input,select,textarea") ? box : box.querySelector("button") || box;
+        (box.closest("section") || box).scrollIntoView({ block: "nearest" });
+        (_a2 = c.focus) == null ? void 0 : _a2.call(c);
+        return;
+      }
+    }
+    if (s.i < 0 && untick2("consent", "c", "needConsent") || s.i === P.length && untick2("sure", "ok", "needSure")) return;
+    const w = document.querySelector("#body .warn:not(.need)");
+    if (w && !stopped) {
+      stopped = true;
+      w.scrollIntoView({ block: "center" });
+      $(w.id.slice(0, -5)).focus({ preventScroll: true });
+      return;
+    }
+    stopped = false;
+    const n = P.length;
+    if (s.edit && s.i < n) {
+      s.edit = false;
+      s.i = n;
+    } else s.i++;
+    draw2(1);
+  };
+  $("back").onclick = () => {
+    if (s.edit) {
+      s.edit = false;
+      s.i = P.length;
+    } else if (s.i < 0) s.l = null;
+    else s.i--;
+    draw2(1);
+  };
+  const start = (d) => {
+    const old = d && d.p === 5 && d.l !== null ? null : draft();
+    if (d && d.p === 5) s = d;
+    if (old) s = old;
+    if (s.l !== null && !s.c && s.i <= P.length + 1) s.i = -1;
+    draw2();
+    if (old && old.i >= 0) resumed2();
+  };
+  ((_b = (_a = window.claude) == null ? void 0 : _a.hot) == null ? void 0 : _b.ready) ? window.claude.hot.ready(start) : start((_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.data);
+}
+</script></body></html>
