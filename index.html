@@ -415,34 +415,40 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     m.scrollIntoView({ block: "center" });
     return true;
   }, message2 = function() {
-    const l = s.l, out = [t("msgTitle"), "#0 v" + FORM + " " + L[l] + " " + today(), t("consentLine") + ": " + s.c];
+    const l = s.l, out = [t("msgTitle") + " · " + today(), t("consentLine") + ": " + s.c];
     let count = 0;
     const line = (id, x, v) => fits(id, v).map(([k, name]) => {
       var _a2;
       return [F[name][l].replace(/[?؟]/g, ""), k === "kin" ? (_a2 = KIN[x[k]]) == null ? void 0 : _a2[l] : plain(x[k]).join(" / ")];
     }).filter((y) => y[1]).map((y) => y.join(": ")).join(" | ");
-    list().forEach((q) => {
-      var _a2;
-      const [id, kind, title, opts, open] = q, a = s.a[id];
-      if (!a || kind === "info") return;
-      let v = [];
-      if (kind === "name") v = [t("first") + ": " + plain(a.v).join(" "), t("last") + ": " + plain(a.more).join(" ")];
-      else if (kind === "place") v = plain(place(id, a));
-      else if (["one", "rows", "use"].includes(kind)) {
-        if (!opts[a.v]) return;
-        v = plain(opts[a.v][l]);
-        if (kind === "use" && a.v) {
-          const x = line(id, ((_a2 = a.rows) == null ? void 0 : _a2[0]) || {}, a.v);
-          if (x) v.push(x);
-        }
-        if (kind === "rows" && a.v === 0) v.push(...used(a).map((x, k) => k + 1 + ". " + line(id, x)));
-        if (open == null ? void 0 : open.includes(a.v)) v.push(...plain(a.more));
-      } else v = plain(a.v);
-      if (!v.length) return;
-      count++;
-      out.push("", "#" + (Q.indexOf(q) + 1) + " " + title[l], ...v);
+    P.forEach(([ids, head]) => {
+      const part = [];
+      list().filter((q) => ids.includes(q[0])).forEach((q) => {
+        var _a2;
+        const [id, kind, , opts, open] = q, a = s.a[id];
+        if (!a || kind === "info") return;
+        let v = [];
+        if (kind === "name") v = [[...plain(a.v), ...plain(a.more)].join(" ")].filter(Boolean);
+        else if (kind === "place") v = plain(place(id, a));
+        else if (["one", "rows", "use"].includes(kind)) {
+          if (!opts[a.v]) return;
+          v = plain(opts[a.v][l]);
+          if (kind === "use" && a.v) {
+            const x = line(id, ((_a2 = a.rows) == null ? void 0 : _a2[0]) || {}, a.v);
+            if (x) v.push(x);
+          }
+          if (kind === "rows" && a.v === 0) v.push(...used(a).map((x, k) => k + 1 + ". " + line(id, x)));
+          if (open == null ? void 0 : open.includes(a.v)) v.push(...plain(a.more));
+        } else v = plain(a.v);
+        if (!v.length) return;
+        count++;
+        const no = (x) => /^\p{Nd}+[.)]/u.test(x);
+        if (no(v[0])) v.unshift("");
+        part.push((TAG[id][l] + ": " + v[0]).trim(), ...v.slice(1).map((x) => no(x) ? x : "• " + x));
+      });
+      if (part.length) out.push("", "▸ " + head[l], ...part);
     });
-    return [...out, "", "#99 " + count].join("\n");
+    return [...out, "", LAST[l] + ": " + count].join("\n");
   }, copy2 = function(text) {
     var _a2, _b2;
     const f = el("textarea", { value: text, readOnly: true });
@@ -810,8 +816,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     const d = /* @__PURE__ */ new Date();
     return [d.getDate(), d.getMonth() + 1].map((x) => String(x).padStart(2, "0")).join(".") + "." + d.getFullYear();
   };
-  const plain = (v) => String(v != null ? v : "").replace(/[\u2066-\u2069]/g, "").replace(/\|/g, "/").split("\n").map((x) => x.trim().replace(/^#+\s*/, "")).filter(Boolean);
+  const plain = (v) => String(v != null ? v : "").replace(/[\u2066-\u2069]/g, "").replace(/\|/g, "/").split("\n").map((x) => x.trim().replace(/^[•▸]\s*/, "")).filter(Boolean);
   const FORM = 1;
+  const TAG = { sex: ["Cinsiyet", "جنسیت", "الجنس", "Sex"], name: ["Ad soyad", "نام و نام خانوادگی", "الاسم الكامل", "Full name"], birth: ["Doğum tarihi", "تاریخ تولد", "تاريخ الميلاد", "Date of birth"], phone: ["Telefon", "تلفن", "الهاتف", "Phone"], height: ["Boy (cm)", "قد (cm)", "الطول (cm)", "Height (cm)"], weight: ["Kilo (kg)", "وزن (kg)", "الوزن (kg)", "Weight (kg)"], blood: ["Kan grubu", "گروه خونی", "فصيلة الدم", "Blood group"], marital: ["Medeni durum", "وضعیت تأهل", "الحالة الاجتماعية", "Marital status"], job: ["Meslek", "شغل", "المهنة", "Occupation"], shift: ["Gece vardiyası", "شیفت شب", "النوبة الليلية", "Night shift"], country: ["Yaşadığı ülke", "کشور محل زندگی", "بلد الإقامة", "Country of residence"], city: ["Şehir", "شهر", "المدينة", "City"], origin: ["Memleket", "زادگاه (کشور)", "البلد الأصلي", "Home country"], complaints: ["Şikâyetler", "شکایت‌ها", "الشكاوى", "Complaints"], history: ["Geçmiş hastalıklar", "بیماری‌های گذشته", "الأمراض السابقة", "Past illnesses"], surgery: ["Ameliyatlar", "جراحی‌ها", "العمليات", "Operations"], family: ["Aile hastalıkları", "بیماری‌های خانواده", "أمراض العائلة", "Family illnesses"], meds: ["İlaçlar", "داروها", "الأدوية", "Medicines"], supp: ["Takviyeler", "مکمل‌ها", "المكملات", "Supplements"], allergy: ["Alerji", "حساسیت", "الحساسية", "Allergy"], cosmetic: ["Estetik ameliyat", "عمل زیبایی", "عملية تجميل", "Cosmetic surgery"], gastric: ["Mide küçültme", "کوچک کردن معده", "تصغير المعدة", "Stomach reduction"], tattoo: ["Dövme", "تاتو", "الوشم", "Tattoo"], dye: ["Yapay boya", "رنگ مصنوعی", "صبغة صناعية", "Artificial dye"], smoke: ["Sigara", "سیگار", "التدخين", "Smoking"], alcohol: ["Alkol", "الکل", "الكحول", "Alcohol"], sleep: ["Uyuma saati", "ساعت خواب", "وقت النوم", "Bedtime"], wake: ["Uyanma saati", "ساعت بیداری", "وقت الاستيقاظ", "Waking time"], thermal: ["Sıcak / soğuk", "گرما / سرما", "الحر / البرد", "Heat / cold"], constip: ["Kabızlık", "یبوست", "الإمساك", "Constipation"], bowel: ["Dışkılama", "دفع", "التبرز", "Bowel movements"], taste: ["Ağız tadı", "طعم دهان", "طعم الفم", "Taste in the mouth"], meals: ["Ana öğün", "وعدهٔ اصلی", "الوجبات الرئيسية", "Main meals"], tea: ["Çay", "چای", "الشاي", "Tea"], coffee: ["Kahve", "قهوه", "القهوة", "Coffee"], soda: ["Gazlı içecek", "نوشیدنی گازدار", "المشروبات الغازية", "Fizzy drinks"], withmeal: ["Yemekle içecek", "نوشیدنی با غذا", "الشرب مع الأكل", "Drinks with meals"], period: ["Adet düzeni", "وضعیت پریود", "الدورة الشهرية", "Period"], habits: ["Diğer alışkanlıklar", "عادت‌های دیگر", "عادات أخرى", "Other habits"], follow: ["Takip mesajı", "پیام پیگیری", "رسائل المتابعة", "Follow-up message"], notes: ["Eklemek istediği", "حرف آخر", "إضافة أخرى", "Anything else"] };
+  const LAST = ["Cevap sayısı", "تعداد جواب‌ها", "عدد الإجابات", "Number of answers"];
   const EMPTY = () => ({ p: 5, l: null, i: -1, a: {}, edit: false });
   let seen = false;
   addEventListener("scroll", look2, { passive: true });
