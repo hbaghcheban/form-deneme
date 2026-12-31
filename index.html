@@ -30,7 +30,7 @@ h1{margin:0;font-size:28px;font-size:clamp(26px,6.5vw,36px);line-height:1.25;fon
 #body .dmy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.15fr) 56px;gap:8px}#body .dmy select{font-size:18px;font-weight:600;padding:8px 4px;min-height:58px;background:var(--bg);text-align:center;text-align-last:center}#body input.phone{max-width:290px;justify-self:center;text-align:center}#blood-group>:last-child{grid-column:1/-1}.tick::before{border-radius:7px!important}#body .ask{border:2px solid var(--c10);background:var(--c11);border-radius:14px;padding:16px;margin-bottom:18px}.ask p{margin:0;font-size:18px;display:flex;gap:8px}.ask p b{flex:none}#body .say{display:block}.btn{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:14px;padding:12px 20px;font-weight:800;font-size:21px;text-decoration:none}.wa{background:#0b7a43;color:#fff}.tick span:first-of-type{flex:1}#finish{margin-bottom:18px}#edit{margin-top:18px}#body .three{grid-template-columns:repeat(3,minmax(0,1fr))}#resumed{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-top:12px;padding-bottom:12px;font-size:17px;font-weight:600}#restart{min-height:46px;padding:6px 16px;font-size:16px;border-width:1px}#cal-open{min-height:58px;padding:0;display:grid;place-items:center;color:var(--c12)}#cal{display:grid;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.days span{font-size:14px;color:var(--soft);font-weight:600}.days button{min-height:46px;padding:0;border-width:1px;border-radius:10px;font-size:18px}.days button:disabled{opacity:.35}.days [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1600}
 .card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:2px solid var(--line);border-radius:14px;padding:12px}.card .full{grid-column:1/-1}.card.surgery,.card.history{grid-template-columns:104px minmax(0,1fr)}#body .card select{text-align:center;text-align-last:center}.card.family{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}#body .card.family select{padding-inline-start:4px;padding-inline-end:0;font-size:17px}#body .card.surgery select,#body .card.history select{padding-inline-start:8px;padding-inline-end:2px}.card .nr{font-size:22px;font-weight:800;align-self:center}.card .nr:only-of-type:not(:has(+.del)){grid-column:1/-1}.card .del{justify-self:end;min-height:44px;padding:4px 16px;font-size:17px;border-width:1px}
-#body .card label{font-size:17px;gap:4px;align-content:end}#body .card:has(.warn) label{align-content:start}#body .card input,#body .card select,#body .card textarea{min-height:54px;padding:10px 12px;font-size:19px;background:var(--bg)}#body .card textarea{min-height:54px;height:54px}.add{justify-self:center;min-height:52px;padding:8px 20px;font-size:18px}
+#body .card label{font-size:17px;gap:4px;align-content:end}#body .card:has(.warn) label{align-content:start}#body .card input,#body .card select,#body .card textarea{min-height:54px;padding:10px 12px;font-size:19px;background:var(--bg)}#body .card textarea{min-height:54px;height:54px}.card .more{grid-column:1/-1;justify-self:center;min-height:48px;padding:6px 20px;font-size:18px;border-width:1px}.add{justify-self:center;min-height:52px;padding:8px 20px;font-size:18px}
 #body .mid{text-align:center}#body .mid input,#body .mid textarea{text-align:start}
 #body input,#body textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--box);padding:14px 16px;font-size:22px}#body textarea{min-height:170px;resize:vertical}
 #body input.short{max-width:240px;justify-self:center;text-align:center}
@@ -157,7 +157,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
         c.append(d);
       }
       fields.forEach(([k, label, half]) => {
-        var _a3;
+        var _a3, _b2;
         const i = id + "-" + n + "-" + k, set = (e) => {
           x[k] = e.target.value;
           keep();
@@ -183,7 +183,12 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
           };
         }
         f.value = (_a3 = x[k]) != null ? _a3 : "";
-        c.append(el("label", { className: half ? "mid" : "mid full" }, F[label][s.l], f));
+        const box = el("label", { className: half ? "mid" : "mid full" }, F[label][s.l], f);
+        if (k === "notes" && id !== "meds" && !String((_b2 = x[k]) != null ? _b2 : "").trim()) c.append(el("button", { type: "button", className: "more", id: i + "-open", textContent: t("addNote"), onclick(e) {
+          e.currentTarget.replaceWith(box);
+          f.focus();
+        } }));
+        else c.append(box);
       });
       B.append(c);
     });
@@ -455,7 +460,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     });
   }, sending2 = function(B) {
     const text = message2(), phone = CLINIC.phone.replace(/\D/g, ""), to = (phone ? "phone=" + phone + "&" : "") + "text=" + encodeURIComponent(text), mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const wa = el("a", { id: "send", className: "btn wa", href: (mobile ? "whatsapp://send?" : "https://web.whatsapp.com/send?") + to, textContent: t("sendWa"), onclick() {
+    const wa = el("a", { id: "send", className: "btn wa", href: mobile ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(text) : "https://web.whatsapp.com/send?" + to, textContent: t("sendWa"), onclick() {
       copy2(text);
     } });
     if (!mobile) {
@@ -609,7 +614,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     for (const id of ["next", "back"]) $(id).addEventListener("click", () => bar.remove(), { once: true });
   };
   var places = places2, numbered = numbered2, cards = cards2, missing = missing2, needs = needs2, go = go2, calendar = calendar2, block = block2, fill = fill2, ticked = ticked2, untick = untick2, message = message2, copy = copy2, sending = sending2, draw = draw2, look = look2, warn = warn2, sentences = sentences2, resumed = resumed2;
-  const CLINIC = { who: "", phone: "" };
+  const CLINIC = { who: "", phone: "905050025318" };
   const L = ["tr", "fa", "ar", "en"], $ = (i) => document.getElementById(i);
   const U = {
     demo: ["DENEME: Gerçek bilgi yazmayın. Yazdıklarınız, siz WhatsApp’ta göndermedikçe bu cihazdan çıkmaz.", "آزمایشی: اطلاعات واقعی ننویسید. تا خودتان در واتساپ نفرستید، نوشته‌ها از این دستگاه بیرون نمی‌رود.", "تجريبي: لا تكتب معلومات حقيقية. ما تكتبه لا يخرج من هذا الجهاز ما لم ترسله بنفسك عبر واتساب.", "TRIAL: Do not enter real information. What you write does not leave this device unless you send it yourself in WhatsApp."],
@@ -625,6 +630,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     doneHint: ["Yanıtlarınız bu telefondan silindi.", "جواب‌های شما از این گوشی پاک شد.", "حُذفت إجاباتك من هذا الهاتف.", "Your answers have been removed from this phone."],
     sendTitle: ["Son adım: gönderin", "مرحلهٔ آخر: ارسال", "الخطوة الأخيرة: الإرسال", "Last step: send it"],
     sendHint: ["Henüz gönderilmedi.", "هنوز فرستاده نشده است.", "لم يُرسل بعد.", "Not sent yet."],
+    addNote: ["＋ Açıklama ekle", "＋ نوشتن توضیح", "＋ إضافة ملاحظة", "＋ Add a note"],
     sendHow: ["Yeşil düğmeye basın. WhatsApp açılır ve yanıtlarınız yazılı gelir.|WhatsApp’ta gönder işaretine basın.|Buraya dönüp «Gönderdim, bitir» düğmesine basın.", "دکمهٔ سبز را بزنید. واتساپ باز می‌شود و جواب‌هایتان در آن نوشته شده است.|در واتساپ علامت ارسال را بزنید.|به اینجا برگردید و «فرستادم، پایان» را بزنید.", "اضغط على الزر الأخضر. يُفتح واتساب وفيه إجاباتك مكتوبة.|اضغط على علامة الإرسال في واتساب.|ارجع إلى هنا واضغط على «أرسلتها، إنهاء».", "Press the green button. WhatsApp opens with your answers already written.|Press the send sign in WhatsApp.|Come back here and press “I sent it, finish”."],
     sendWa: ["WhatsApp ile gönder", "ارسال با واتساپ", "إرسال عبر واتساب", "Send with WhatsApp"],
     copyHow: ["WhatsApp açılmazsa ya da mesaj boş gelirse:", "اگر واتساپ باز نشد یا پیام خالی بود:", "إذا لم يُفتح واتساب أو كانت الرسالة فارغة:", "If WhatsApp does not open, or the message is empty:"],
@@ -638,7 +644,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
     consentTick: ["Okudum. Sağlık bilgilerimin bu amaçla kullanılmasına ve WhatsApp ile gönderilmesine açık rıza veriyorum.", "خواندم. با استفاده از اطلاعات سلامت من برای این منظور و ارسال آن با واتساپ، صریحاً موافقم.", "قرأت ما سبق، وأوافق صراحة على استخدام معلوماتي الصحية لهذا الغرض وإرسالها عبر واتساب.", "I have read this. I give my explicit consent to the use of my health information for this purpose and to sending it with WhatsApp."],
     needConsent: ["Onay işareti konmadı.|Kabul ediyorsanız kutuya dokunun. Kabul etmezseniz form doldurulamaz.", "رضایت زده نشده است.|اگر موافقید کادر را بزنید. بدون رضایت نمی‌توان فرم را پر کرد.", "لم تُسجل الموافقة.|إذا كنت موافقا فاضغط على المربع. لا يمكن تعبئة الاستمارة دون موافقة.", "No consent yet.|If you agree, tap the box. The form cannot be filled in without consent."],
     consentLine: ["Açık rıza verildi", "رضایت صریح داده شد", "أُعطيت الموافقة الصريحة", "Explicit consent given"],
-    who: ["(ad, soyad ve iletişim bilgisi buraya yazılacak)", "(نام و راه تماس اینجا نوشته می‌شود)", "(يُكتب هنا الاسم ووسيلة الاتصال)", "(name and contact details go here)"],
+    who: ["Size bu bağlantıyı gönderen danışmanınız.", "مشاور شما که این لینک را برایتان فرستاده است.", "مستشارك الذي أرسل إليك هذا الرابط.", "Your consultant, who sent you this link."],
     again: ["Baştan başla", "شروع دوباره", "البدء من جديد", "Start again"],
     often: ["Sık seçilenler", "پرکاربرد", "الأكثر اختيارا", "Most used"],
     otherCity: ["Diğer iller", "استان‌های دیگر", "محافظات أخرى", "Other provinces"],
